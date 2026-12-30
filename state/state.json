@@ -112,17 +112,77 @@
       "title": "The Mystery of the SS Baychimo's Ghost Voyage",
       "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
       "date": "2026-12-30T08:58:08Z"
+    },
+    "the disappearance of louis le prince": {
+      "title": "The Disappearance of Louis Le Prince",
+      "reason": "Source collection failed: No Wikipedia page found for: The Disappearance of Louis Le Prince",
+      "date": "2026-12-30T09:00:36Z"
+    },
+    "the mystery of the carroll a deering": {
+      "title": "The Mystery of the Carroll A. Deering",
+      "reason": "Source collection failed: No Wikipedia page found for: The Mystery of the Carroll A. Deering",
+      "date": "2026-12-30T09:00:36Z"
+    },
+    "the disappearance of the amber room": {
+      "title": "The Disappearance of the Amber Room",
+      "reason": "Script check failed: loop_back must be true. | Script has 62 words; need 78-112. | Estimated duration 26.58s is outside 30-40s.",
+      "date": "2026-12-30T09:00:55Z"
+    },
+    "the mystery of the antikythera mechanism": {
+      "title": "The Mystery of the Antikythera Mechanism",
+      "reason": "Fact-check rejected: Factual score 7 is below 9. | Fact-checker did not approve the script. | Last line does not loop into the first. | Unsupported claims: {'claim': 'Archinologists found interlocking gears hidden inside the corroded fragments, creating an analogue computer.', 'status': 'unsupported', 'source_ids':",
+      "date": "2026-12-30T09:01:11Z"
+    },
+    "the disappearance of solomon northup": {
+      "title": "The Disappearance of Solomon Northup",
+      "reason": "Source collection failed: No accessible independent second source found for: William Prince Ford",
+      "date": "2026-12-30T09:01:13Z"
+    },
+    "the mystery of the glooscap shell": {
+      "title": "The Mystery of the Glooscap Shell",
+      "reason": "Source collection failed: No accessible independent second source found for: Timeline of First Nations history in Canada",
+      "date": "2026-12-30T09:01:18Z"
+    },
+    "the mystery of the mary celeste": {
+      "title": "The Mystery of the Mary Celeste",
+      "reason": "Source collection failed: No accessible independent second source found for: The Mystery of the Mary Celeste",
+      "date": "2026-12-30T09:01:27Z"
+    },
+    "the disappearance of agatha christie": {
+      "title": "The Disappearance of Agatha Christie",
+      "reason": "Source collection failed: No accessible independent second source found for: Disappearance of Agatha Christie",
+      "date": "2026-12-30T09:01:30Z"
+    },
+    "the lead inscribed plaques of le de france": {
+      "title": "The Lead-Inscribed Plaques of Île de France",
+      "reason": "Source collection failed: No Wikipedia page found for: The Lead-Inscribed Plaques of Île de France",
+      "date": "2026-12-30T09:01:31Z"
+    },
+    "the disappearance of the rms titanic s rubaiyat": {
+      "title": "The Disappearance of the RMS Titanic's Rubaiyat",
+      "reason": "Source collection failed: No Wikipedia page found for: The Disappearance of the RMS Titanic's Rubaiyat",
+      "date": "2026-12-30T09:01:32Z"
+    },
+    "the 1908 nullarbor plain mirage mystery": {
+      "title": "The 1908 Nullarbor Plain Mirage Mystery",
+      "reason": "Source collection failed: No Wikipedia page found for: The 1908 Nullarbor Plain Mirage Mystery",
+      "date": "2026-12-30T09:01:32Z"
+    },
+    "the strange fate of the hms investigator s relics": {
+      "title": "The Strange Fate of the HMS Investigator's Relics",
+      "reason": "Script check failed: loop_back must be true.",
+      "date": "2026-12-30T09:01:54Z"
     }
   },
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 24
+      "2026-12-30": 34
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798621080.567453,
+  "gemini_last_call_epoch": 1798621311.7804973,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
