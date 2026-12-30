@@ -5,12 +5,12 @@
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 1
+      "2026-12-30": 2
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798620094.678855,
+  "gemini_last_call_epoch": 1798620255.6108162,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
