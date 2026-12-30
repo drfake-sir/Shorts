@@ -50,7 +50,7 @@ gemini:
   max_output_tokens: 8192
   # Self-imposed free-tier guard. Check your own AI Studio rate-limit page.
   # The free tier changes; this guard is deliberately low.
-  daily_call_limit: 40
+  daily_call_limit: 60
   seconds_between_calls: 4.0
 
 cloudflare:

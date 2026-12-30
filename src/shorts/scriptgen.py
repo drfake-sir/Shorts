@@ -182,8 +182,9 @@ Return ONLY this JSON shape:
   ]
 }}"""
 
-    def repair_prompt(self, data: dict[str, Any], errors: list[str], research: ResearchResult) -> str:
-        """Ask for one corrected copy of the same script, listing what failed."""
+    def repair_prompt(self, data: dict[str, Any], errors: list[str], cand: dict[str, str], research: ResearchResult) -> str:
+        """Ask for one corrected copy of the same script, with the full original prompt and the failures."""
+        original = self.script_prompt(cand, research)
         view = {k: data.get(k) for k in ("title", "topic", "description", "hashtags", "hook_style", "narrative_structure", "opening_scene", "camera_style", "beats")}
         lo_w = int(self.cfg.get("content.min_words", 78))
         hi_w = int(self.cfg.get("content.max_words", 112))
@@ -199,7 +200,8 @@ Return ONLY this JSON shape:
                 + "Keep the hook short and expand the other beats with facts that appear in the sources.\n"
             )
         return (
-            f"Your previous JSON script about {research.topic} failed these automatic checks:\n"
+            original
+            + f"\n\n---\nYour previous JSON script about {research.topic} failed these automatic checks:\n"
             + error_lines
             + count_line
             + f"\nPrevious JSON:\n{json.dumps(view, ensure_ascii=False)}\n\n"
@@ -233,6 +235,22 @@ Return ONLY this JSON shape:
         if "beats" not in data and "scenes" in data:
             data["beats"] = data["scenes"]
         beats = data.get("beats") if isinstance(data.get("beats"), list) else []
+        # Visual styling values are not factual: replace unknown names with safe defaults.
+        for b in beats:
+            if not isinstance(b, dict):
+                continue
+            chars = b.get("characters")
+            if not isinstance(chars, list):
+                continue
+            for c in chars:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("costume") not in COSTUME_NAMES:
+                    c["costume"] = "everyday"
+                if c.get("expression") not in EXPRESSIONS:
+                    c["expression"] = "neutral"
+                if c.get("pose") not in POSES:
+                    c["pose"] = "down"
         total_words = sum(len(str(b.get("narration") or "").split()) for b in beats if isinstance(b, dict))
         data["estimated_seconds"] = estimate_duration(total_words, len(beats), self.cfg)
         return data
@@ -337,7 +355,7 @@ Scores are 0-10. Use at least three claim entries."""
                         temp = float(cfg.get("gemini.script_temperature", 0.95))
                         purpose = "script"
                     else:
-                        prompt = self.repair_prompt(data or {}, errors, research)
+                        prompt = self.repair_prompt(data or {}, errors, cand, research)
                         temp = 0.35
                         purpose = "script_repair"
                         self.log("Asking for one corrected script: " + " | ".join(errors[:4]))
