@@ -452,9 +452,10 @@ class Pipeline:
             if not (yt_on or ig_on):
                 msg = "Neither YouTube nor Instagram is connected. Add credentials (or run dry-run). No video was generated."
                 self.log(msg)
-                self._alert_once("error", "config:no_platforms", "No publishing account is connected", msg)
+                new = self._alert_once("error", "config:no_platforms", "No publishing account is connected", msg)
                 self.state.commit("chore: record missing platform configuration")
-                return 1
+                # Alert once; later scheduled runs stay green until an account is connected.
+                return 1 if new else 0
             # Retry earlier unfinished uploads first; they do not consume today's new-video slot.
             code = self.retry_pending()
             if self.state.data.get("paused_uploading"):
