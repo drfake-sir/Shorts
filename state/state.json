@@ -172,17 +172,32 @@
       "title": "The Strange Fate of the HMS Investigator's Relics",
       "reason": "Script check failed: loop_back must be true.",
       "date": "2026-12-30T09:01:54Z"
+    },
+    "the disappearance of the uss cyclops": {
+      "title": "The Disappearance of the USS Cyclops",
+      "reason": "Source collection failed: No accessible independent second source found for: USS Cyclops",
+      "date": "2026-12-30T09:04:31Z"
+    },
+    "the taos hum": {
+      "title": "The Taos Hum",
+      "reason": "Source collection failed: No accessible independent second source found for: The Hum",
+      "date": "2026-12-30T09:04:36Z"
+    },
+    "the mystery of the somerton man": {
+      "title": "The Mystery of the Somerton Man",
+      "reason": "Script check failed: Beat 1 character 1 has unknown pose. | Beat 2 character 1 has unknown pose. | Beat 4 character 1 has unknown pose.",
+      "date": "2026-12-30T09:05:05Z"
     }
   },
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 34
+      "2026-12-30": 40
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798621311.7804973,
+  "gemini_last_call_epoch": 1798621508.4658341,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
@@ -206,17 +221,23 @@
       "at": "2026-12-30T08:58:08Z",
       "kind": "error",
       "message": "No video was made: No script passed all checks after the allowed attempts. Last reasons: The Disappearance of Percy Fawcett's Survey Instruments: Source collection failed: No accessible independent second source found for: Amelia Earhart || The Strange Case of the Tsarskoye Selo Amber Panels: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php || The Mystery of the SS Baychimo's Ghost Voyage: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php"
+    },
+    {
+      "at": "2026-12-30T09:05:11Z",
+      "kind": "error",
+      "message": "Generation failed: Gemini daily call guard reached (40/40). Try again tomorrow."
     }
   ],
   "last_error": {
-    "at": "2026-12-30T08:58:08Z",
+    "at": "2026-12-30T09:05:11Z",
     "kind": "error",
-    "message": "No video was made: No script passed all checks after the allowed attempts. Last reasons: The Disappearance of Percy Fawcett's Survey Instruments: Source collection failed: No accessible independent second source found for: Amelia Earhart || The Strange Case of the Tsarskoye Selo Amber Panels: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php || The Mystery of the SS Baychimo's Ghost Voyage: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php"
+    "message": "Generation failed: Gemini daily call guard reached (40/40). Try again tomorrow."
   },
   "last_success_at": null,
   "alert_dedupe": {
     "generation:LLMError": "2026-12-30T08:45:39Z",
     "render:FileNotFoundError:flannan-isles-lighthouse": "2026-12-30T08:48:33Z",
-    "script_rejected:2026-12-30:dry-run": "2026-12-30T08:58:08Z"
+    "script_rejected:2026-12-30:dry-run": "2026-12-30T08:58:08Z",
+    "generation:LLMBudgetError": "2026-12-30T09:05:11Z"
   }
 }
