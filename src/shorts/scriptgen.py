@@ -133,8 +133,8 @@ Viewer-performance hint (soft, keep variety): {guidance_text(self.feedback)}
 {allowed}
 
 Story rules:
-- Simple English. {lo_b} or {hi_b} beats. Hook beat: 5-{max_hook} words, states the strangest verified fact first. No greeting or intro.
-- Total narration (all beats together): {lo_w}-{hi_w} words, aim for {target_w}. Each other beat: 14-22 words. Count the words before you answer. Everything must be supported by the sources.
+- Simple English. {lo_b} or {hi_b} beats. Hook beat (beat 1): 5-{max_hook} words, states the strangest verified fact first. No greeting or intro.
+- Each other beat MUST have 16-23 words. Total narration (all beats together): {lo_w}-{hi_w} words, aim for {target_w}. A script below {lo_w} words is automatically rejected. Count the words before you answer. Everything must be supported by the sources.
 - A clear answer or leading theory comes near the end, worded as a theory ("One theory", "may have", "could have").
 - The last beat ends with "Because..." or "Until..." so it loops straight into the first beat.
 - No quotation marks or invented quotes. No gore, graphic violence, hate, current politics, religious disputes, medical/legal/financial advice. Not for children.
@@ -189,16 +189,28 @@ Return ONLY this JSON shape:
         hi_w = int(self.cfg.get("content.max_words", 112))
         max_hook = int(self.cfg.get("content.max_hook_words", 8))
         error_lines = "\n".join(f"- {e}" for e in errors[:8])
+        counts = self._beat_words(data)
+        need = max(0, lo_w - sum(counts))
+        count_line = ""
+        if counts:
+            count_line = (
+                f"\nCurrent narration word count per beat: {counts} (total {sum(counts)}). "
+                + (f"You must add at least {need} more words in total. " if need else "")
+                + "Keep the hook short and expand the other beats with facts that appear in the sources.\n"
+            )
         return (
             f"Your previous JSON script about {research.topic} failed these automatic checks:\n"
             + error_lines
-            + f"\n\nPrevious JSON:\n{json.dumps(view, ensure_ascii=False)}\n\n"
+            + count_line
+            + f"\nPrevious JSON:\n{json.dumps(view, ensure_ascii=False)}\n\n"
             + "Fix every listed problem and return the COMPLETE corrected JSON in the same shape. Rules that are easy to miss:\n"
-            + f"- Total narration across all beats must be between {lo_w} and {hi_w} words (aim for {(lo_w + hi_w) // 2}).\n"
-            + f"- Hook beat has 5-{max_hook} words.\n"
+            + f"- Total narration across all beats must be between {lo_w} and {hi_w} words (aim for {(lo_w + hi_w) // 2}). A script below {lo_w} words is automatically rejected.\n"
+            + "- Beat 1 (hook) has 5-8 words. Each other beat MUST have 16-23 words.\n"
+            + "- The last beat must end with the word \"Because...\" or \"Until...\".\n"
+            + "- Set loop_back to true.\n"
             + "- Every scene_type, camera, palette, costume, expression, pose, hook_style, narrative_structure and camera_style must use an exact allowed value from the previous prompt. Do not invent new names.\n"
             + "- Adjacent beats need different scene_type and palette; use at least four different scene types, palettes and cameras.\n"
-            + "- Use only facts from the sources. Word every theory as a theory. End the last beat with \"Because...\" or \"Until...\".\n"
+            + "- Use only facts from the sources. Word every theory as a theory. No quotation marks.\n"
             + "Return only valid JSON, no markdown."
         )
 
@@ -210,6 +222,8 @@ Return ONLY this JSON shape:
         data["made_for_kids"] = False
         data["language"] = "en"
         data["age_range"] = "13+"
+        data["loop_back"] = True
+        data["realistic_scenes"] = bool(data.get("realistic_scenes", False))
         data["topic_category"] = data.get("topic_category") if data.get("topic_category") in TOPIC_CATEGORIES else cand.get("category", "surprising_true_story")
         data["slug"] = slugify(data.get("slug") or slug_from_topic(research.topic))
         data["generator"] = "automatic"
@@ -222,6 +236,11 @@ Return ONLY this JSON shape:
         total_words = sum(len(str(b.get("narration") or "").split()) for b in beats if isinstance(b, dict))
         data["estimated_seconds"] = estimate_duration(total_words, len(beats), self.cfg)
         return data
+
+    @staticmethod
+    def _beat_words(data: dict[str, Any]) -> list[int]:
+        beats = data.get("beats") if isinstance(data.get("beats"), list) else []
+        return [len(str(b.get("narration") or "").split()) for b in beats if isinstance(b, dict)]
 
     def fact_check_prompt(self, data: dict[str, Any], research: ResearchResult) -> str:
         src_text = "\n\n".join(f"[{s.id}] {s.title} — {s.url}\n{s.excerpt}" for s in research.sources)
@@ -311,7 +330,7 @@ Scores are 0-10. Use at least three claim entries."""
                 self.log(f"Script attempt {attempts}/{max_attempts} for: {research.topic}")
                 errors: list[str] = []
                 data: dict[str, Any] | None = None
-                for try_no in range(2):
+                for try_no in range(3):
                     # Second pass asks the model to fix its own script instead of dropping the topic.
                     if try_no == 0:
                         prompt = self.script_prompt(cand, research)
