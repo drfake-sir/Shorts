@@ -5,6 +5,11 @@
       "title": "The Disappearance of the Eilean More Lighthouse Keepers",
       "slug": "flannan-isles-lighthouse",
       "date": "2026-12-30T08:48:28Z"
+    },
+    "the dancing plague of 1518": {
+      "title": "The Dancing Plague of 1518",
+      "slug": "dancing-plague-of-1518",
+      "date": "2026-12-30T09:08:35Z"
     }
   },
   "rejected_topics": {
@@ -187,17 +192,377 @@
       "title": "The Mystery of the Somerton Man",
       "reason": "Script check failed: Beat 1 character 1 has unknown pose. | Beat 2 character 1 has unknown pose. | Beat 4 character 1 has unknown pose.",
       "date": "2026-12-30T09:05:05Z"
+    },
+    "the disappearance of the flannan isles lighthouse keepers": {
+      "title": "The Disappearance of the Flannan Isles Lighthouse Keepers",
+      "reason": "Script check failed: Script has 114 words; need 78-112. | Estimated duration 47.98s is outside 30-40s.",
+      "date": "2026-12-30T09:08:17Z"
     }
   },
-  "videos": [],
+  "videos": [
+    {
+      "slug": "dancing-plague-of-1518",
+      "title": "The Strange Dancing Plague of 1518",
+      "topic": "Dancing plague of 1518",
+      "topic_key": "dancing plague of 1518",
+      "created_at": "2026-12-30T09:10:16Z",
+      "publish": false,
+      "status": "rendered",
+      "local_path": "outputs/dancing-plague-of-1518.mp4",
+      "features": {
+        "topic_category": "unsolved_historical_event",
+        "narrative_structure": "timeline_reveal",
+        "hook_style": "shocking_fact",
+        "opening_scene": "street",
+        "opening_palette": "fog_grey",
+        "opening_camera": "push_in",
+        "camera_style": "slow_push"
+      },
+      "script": {
+        "slug": "dancing-plague-of-1518",
+        "title": "The Strange Dancing Plague of 1518",
+        "topic": "Dancing plague of 1518",
+        "topic_key": "dancing plague of 1518",
+        "topic_category": "unsolved_historical_event",
+        "hook_style": "shocking_fact",
+        "narrative_structure": "timeline_reveal",
+        "opening_scene": "street",
+        "camera_style": "slow_push",
+        "language": "en",
+        "made_for_kids": false,
+        "age_range": "13+",
+        "estimated_seconds": 35.96,
+        "beats": [
+          {
+            "index": 0,
+            "narration": "Hundreds danced uncontrollably in streets for weeks.",
+            "label": "STRASBOURG · 1518",
+            "scene_type": "street",
+            "camera": "push_in",
+            "palette": "fog_grey",
+            "characters": [
+              {
+                "costume": "street_coat",
+                "x": 0.45,
+                "feet_y": 0.63,
+                "height": 0.25,
+                "expression": "surprised",
+                "pose": "fear",
+                "facing": 1,
+                "role": "Dancer"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty 16th century European cobbled street with timber framed houses, vertical composition, no people, no text, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 1,
+            "narration": "Frau Troffea began the movement outside her home in July, and dozens soon joined her stride in the town.",
+            "label": "FIRST STEPS",
+            "scene_type": "temple",
+            "camera": "pan_right",
+            "palette": "cold_blue",
+            "characters": [
+              {
+                "costume": "everyday",
+                "x": 0.35,
+                "feet_y": 0.62,
+                "height": 0.24,
+                "expression": "worried",
+                "pose": "think",
+                "facing": 1,
+                "role": "Observer"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty historic cathedral interior with stone pillars, vertical composition, no people, no text, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 2,
+            "narration": "Authorities even built a wooden stage and hired musicians, hoping that constant motion would cure the strange affliction among citizens.",
+            "label": "THE STAGE",
+            "scene_type": "palace",
+            "camera": "tilt_up",
+            "palette": "amber_hold",
+            "characters": [
+              {
+                "costume": "royal",
+                "x": 0.6,
+                "feet_y": 0.61,
+                "height": 0.25,
+                "expression": "thinking",
+                "pose": "hold_lantern",
+                "facing": -1,
+                "role": "Official"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty grand medieval hall with wooden beams, vertical composition, no people, no text, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 3,
+            "narration": "Some historians suggest that stress-induced mass hysteria caused the phenomenon, while others propose ergot poisoning from spoiled rye bread consumed locally.",
+            "label": "THEORIES",
+            "scene_type": "study",
+            "camera": "pull_out",
+            "palette": "dusk_violet",
+            "characters": [
+              {
+                "costume": "scholar",
+                "x": 0.5,
+                "feet_y": 0.64,
+                "height": 0.26,
+                "expression": "thinking",
+                "pose": "scratch_head",
+                "facing": 1,
+                "role": "Historian"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty scholar room with old bookshelves and a wooden desk, vertical composition, no people, no text, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 4,
+            "narration": "The exact cause remains completely unknown today, leading modern researchers to question why those people kept moving Until...",
+            "label": "UNRESOLVED",
+            "scene_type": "mountain",
+            "camera": "sweep_left",
+            "palette": "night_indigo",
+            "characters": [
+              {
+                "costume": "monk",
+                "x": 0.48,
+                "feet_y": 0.63,
+                "height": 0.25,
+                "expression": "neutral",
+                "pose": "down",
+                "facing": 1,
+                "role": "Watcher"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty misty mountaintop landscape under a dark sky, vertical composition, no people, no text, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "Dancing plague of 1518",
+            "url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+            "publisher": "Wikipedia",
+            "accessed": "2026-12-30"
+          },
+          {
+            "id": "S2",
+            "title": "What Was the Dancing Plague of 1518? | HISTORY",
+            "url": "https://www.history.com/news/what-was-the-dancing-plague-of-1518",
+            "publisher": "HISTORY",
+            "accessed": "2026-12-30"
+          },
+          {
+            "id": "S3",
+            "title": "What Was the Dancing Plague of 1518? | HISTORY",
+            "url": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+            "publisher": "HISTORY",
+            "accessed": "2026-12-30"
+          }
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#HistoryMystery",
+          "#Strasbourg"
+        ],
+        "description": "In July 1518, hundreds of citizens in Strasbourg began dancing uncontrollably in the streets for weeks, with many collapsing from sheer exhaustion.",
+        "realistic_scenes": false,
+        "disclosure_note": "",
+        "loop_back": true,
+        "created_at": "2026-12-30T09:08:33Z",
+        "approved": true,
+        "check": {
+          "approved": true,
+          "scores": {
+            "hook": 10,
+            "clarity": 10,
+            "safety": 10,
+            "originality": 9,
+            "factual": 10
+          },
+          "claims_count": 4,
+          "claims_supported": 4,
+          "notes": "All factual and implied claims in the script are strictly supported by the provided reference text. Theories are appropriately framed, titles and categories are clean, and no banned topics or safety violations are present.",
+          "checked_at": "2026-12-30T09:08:35Z"
+        },
+        "generator": "automatic",
+        "model": "gemini-3.5-flash-lite",
+        "audio_provider": ""
+      },
+      "payload": {
+        "title": "The Strange Dancing Plague of 1518",
+        "youtube_description": "In July 1518, hundreds of citizens in Strasbourg began dancing uncontrollably in the streets for weeks, with many collapsing from sheer exhaustion.\n\nSources:\n- Wikipedia: Dancing plague of 1518 — https://en.wikipedia.org/wiki/Dancing_plague_of_1518\n- HISTORY: What Was the Dancing Plague of 1518? | HISTORY — https://www.history.com/news/what-was-the-dancing-plague-of-1518\n- HISTORY: What Was the Dancing Plague of 1518? | HISTORY — https://www.history.com/articles/what-was-the-dancing-plague-of-1518\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #HistoryMystery #Strasbourg",
+        "instagram_caption": "In July 1518, hundreds of citizens in Strasbourg began dancing uncontrollably in the streets for weeks, with many collapsing from sheer exhaustion.\n\nSources:\n- Wikipedia: Dancing plague of 1518 — https://en.wikipedia.org/wiki/Dancing_plague_of_1518\n- HISTORY: What Was the Dancing Plague of 1518? | HISTORY — https://www.history.com/news/what-was-the-dancing-plague-of-1518\n- HISTORY: What Was the Dancing Plague of 1518? | HISTORY — https://www.history.com/articles/what-was-the-dancing-plague-of-1518\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #HistoryMystery #Strasbourg",
+        "tags": [
+          "Shorts",
+          "History",
+          "Mystery",
+          "HistoryMystery",
+          "Strasbourg"
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#HistoryMystery",
+          "#Strasbourg"
+        ],
+        "made_for_kids": false,
+        "disclosure": false
+      },
+      "disclosure": {
+        "youtube": false,
+        "instagram": true
+      },
+      "backgrounds_used_flux": false,
+      "quality": {
+        "ok": true,
+        "checks": {
+          "file": {
+            "ok": true,
+            "detail": {
+              "bytes": 15589083
+            }
+          },
+          "video_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "h264"
+            }
+          },
+          "resolution": {
+            "ok": true,
+            "detail": "1080x1920 (need 1080x1920)"
+          },
+          "fps": {
+            "ok": true,
+            "detail": 30.0
+          },
+          "pixel_format": {
+            "ok": true,
+            "detail": "yuv420p"
+          },
+          "duration": {
+            "ok": true,
+            "detail": {
+              "seconds": 32.767,
+              "min": 30.0,
+              "max": 40.0
+            }
+          },
+          "audio_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "aac",
+              "channels": 2,
+              "sample_rate": "48000"
+            }
+          },
+          "audio_length": {
+            "ok": true,
+            "detail": {
+              "audio_seconds": 32.746,
+              "video_seconds": 32.767
+            }
+          },
+          "audio_levels": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.6,
+              "mean_db": -19.5
+            }
+          },
+          "no_clipping": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.6
+            }
+          },
+          "no_black_frames": {
+            "ok": true,
+            "detail": {
+              "black_segments": []
+            }
+          },
+          "no_frozen_frames": {
+            "ok": true,
+            "detail": {
+              "freeze_segments": []
+            }
+          },
+          "captions_safe_area": {
+            "ok": true,
+            "detail": {
+              "bad_boxes": [],
+              "safe_area": [
+                56.0,
+                1300.0,
+                920.0,
+                1620.0
+              ]
+            }
+          },
+          "caption_count": {
+            "ok": true,
+            "detail": 23
+          }
+        },
+        "failures": []
+      },
+      "caption_count": 23,
+      "duration": 32.782,
+      "audio_provider": "edge-tts",
+      "hosting": {
+        "status": "not_needed"
+      },
+      "media_url": null,
+      "youtube": {
+        "status": "not_configured",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null
+      },
+      "instagram": {
+        "status": "not_configured",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null
+      },
+      "metrics": {},
+      "errors": []
+    }
+  ],
   "usage": {
     "gemini": {
-      "2026-12-30": 40
+      "2026-12-30": 48
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798621508.4658341,
+  "gemini_last_call_epoch": 1798621713.8297448,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
