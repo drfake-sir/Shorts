@@ -103,6 +103,10 @@ Return JSON: {{"topics": [{{"title": "...", "category": "one of {", ".join(TOPIC
     def script_prompt(self, candidate: dict[str, str], research: ResearchResult) -> str:
         recent_features = [v.get("features") for v in self.state.data.get("videos", [])[-3:] if v.get("features")]
         src_text = "\n\n".join(f"[{s.id}] {s.title} — {s.url}\n{s.excerpt}" for s in research.sources)
+        lo_b, hi_b = int(self.cfg.get("content.min_beats", 5)), int(self.cfg.get("content.max_beats", 6))
+        lo_w, hi_w = int(self.cfg.get("content.min_words", 78)), int(self.cfg.get("content.max_words", 112))
+        target_w = (lo_w + hi_w) // 2
+        max_hook = int(self.cfg.get("content.max_hook_words", 8))
         allowed = f"""Allowed values (use exact spelling):
 - scene_type: {", ".join(SCENE_TYPES)}
 - camera: {", ".join(CAMERAS)}
@@ -129,14 +133,15 @@ Viewer-performance hint (soft, keep variety): {guidance_text(self.feedback)}
 {allowed}
 
 Story rules:
-- Simple English. 5 or 6 beats. Hook beat: 5-8 words, states the strangest verified fact first. No greeting or intro.
-- Total narration: 86-102 words. Other beats: 10-22 words each. Everything must be supported by the sources.
+- Simple English. {lo_b} or {hi_b} beats. Hook beat: 5-{max_hook} words, states the strangest verified fact first. No greeting or intro.
+- Total narration (all beats together): {lo_w}-{hi_w} words, aim for {target_w}. Each other beat: 14-22 words. Count the words before you answer. Everything must be supported by the sources.
 - A clear answer or leading theory comes near the end, worded as a theory ("One theory", "may have", "could have").
 - The last beat ends with "Because..." or "Until..." so it loops straight into the first beat.
 - No quotation marks or invented quotes. No gore, graphic violence, hate, current politics, religious disputes, medical/legal/financial advice. Not for children.
 - Do not use words such as: aliens, conspiracy, proves, murder, blood, corpse, shocking, insane, suicide.
 
 Visual rules (original stickman cartoon over rich painted backgrounds):
+- Use ONLY exact spellings from the Allowed values lists above. Never invent a value. In particular, "slow_push" is a camera_style only; a beat's camera must be one of the camera values.
 - EVERY beat uses a different scene_type, a different palette, and a different camera from the beat before it. Use at least four different values of each across the script. Choose 5-6 DIFFERENT scene types that fit the era and place.
 - Each beat has a short ALL-CAPS label (2-28 characters), e.g. "NO TRACE" or "LONDON · 1666".
 - Background prompt: rich painted cinematic illustration of the EMPTY setting, vertical, era-accurate, no people, no text, no letters, no logos, no watermark, lower third calm and dark for captions.
@@ -176,6 +181,47 @@ Return ONLY this JSON shape:
       "prompt": "..."}}
   ]
 }}"""
+
+    def repair_prompt(self, data: dict[str, Any], errors: list[str], research: ResearchResult) -> str:
+        """Ask for one corrected copy of the same script, listing what failed."""
+        view = {k: data.get(k) for k in ("title", "topic", "description", "hashtags", "hook_style", "narrative_structure", "opening_scene", "camera_style", "beats")}
+        lo_w = int(self.cfg.get("content.min_words", 78))
+        hi_w = int(self.cfg.get("content.max_words", 112))
+        max_hook = int(self.cfg.get("content.max_hook_words", 8))
+        error_lines = "\n".join(f"- {e}" for e in errors[:8])
+        return (
+            f"Your previous JSON script about {research.topic} failed these automatic checks:\n"
+            + error_lines
+            + f"\n\nPrevious JSON:\n{json.dumps(view, ensure_ascii=False)}\n\n"
+            + "Fix every listed problem and return the COMPLETE corrected JSON in the same shape. Rules that are easy to miss:\n"
+            + f"- Total narration across all beats must be between {lo_w} and {hi_w} words (aim for {(lo_w + hi_w) // 2}).\n"
+            + f"- Hook beat has 5-{max_hook} words.\n"
+            + "- Every scene_type, camera, palette, costume, expression, pose, hook_style, narrative_structure and camera_style must use an exact allowed value from the previous prompt. Do not invent new names.\n"
+            + "- Adjacent beats need different scene_type and palette; use at least four different scene types, palettes and cameras.\n"
+            + "- Use only facts from the sources. Word every theory as a theory. End the last beat with \"Because...\" or \"Until...\".\n"
+            + "Return only valid JSON, no markdown."
+        )
+
+    def _finalize_script_data(self, data: dict[str, Any], cand: dict[str, str], research: ResearchResult) -> dict[str, Any]:
+        """The code, not the model, owns source links, ids and fixed flags."""
+        data["topic"] = research.topic
+        data["topic_key"] = research.topic.lower()
+        data["sources"] = [s.to_dict() for s in research.sources]
+        data["made_for_kids"] = False
+        data["language"] = "en"
+        data["age_range"] = "13+"
+        data["topic_category"] = data.get("topic_category") if data.get("topic_category") in TOPIC_CATEGORIES else cand.get("category", "surprising_true_story")
+        data["slug"] = slugify(data.get("slug") or slug_from_topic(research.topic))
+        data["generator"] = "automatic"
+        data["model"] = str(self.cfg.get("gemini.script_model", ""))
+        data["created_at"] = iso_now()
+        data["approved"] = False
+        if "beats" not in data and "scenes" in data:
+            data["beats"] = data["scenes"]
+        beats = data.get("beats") if isinstance(data.get("beats"), list) else []
+        total_words = sum(len(str(b.get("narration") or "").split()) for b in beats if isinstance(b, dict))
+        data["estimated_seconds"] = estimate_duration(total_words, len(beats), self.cfg)
+        return data
 
     def fact_check_prompt(self, data: dict[str, Any], research: ResearchResult) -> str:
         src_text = "\n\n".join(f"[{s.id}] {s.title} — {s.url}\n{s.excerpt}" for s in research.sources)
@@ -263,49 +309,35 @@ Scores are 0-10. Use at least three claim entries."""
                     continue
                 attempts += 1
                 self.log(f"Script attempt {attempts}/{max_attempts} for: {research.topic}")
-                try:
-                    raw = self.llm.generate_json(self.script_prompt(cand, research), system=SYSTEM_SCRIPT_WRITER, purpose="script", temperature=float(cfg.get("gemini.script_temperature", 0.95)))
-                except LLMError:
-                    raise
-                try:
-                    data = _as_script_dict(raw)
-                except ValueError as exc:
-                    reason = f"Script JSON shape error: {exc}"
-                    self.state.mark_topic(key, title, status="rejected", reason=reason)
-                    rejection_reasons.append(f"{title}: {reason}")
-                    continue
-
-                # The code, not the model, owns source links, ids and fixed flags.
-                data["topic"] = research.topic
-                data["topic_key"] = research.topic.lower()
-                data["sources"] = [s.to_dict() for s in research.sources]
-                data["made_for_kids"] = False
-                data["language"] = "en"
-                data["age_range"] = "13+"
-                data["topic_category"] = data.get("topic_category") if data.get("topic_category") in TOPIC_CATEGORIES else cand.get("category", "surprising_true_story")
-                data["slug"] = slugify(data.get("slug") or slug_from_topic(research.topic))
-                data["generator"] = "automatic"
-                data["model"] = str(cfg.get("gemini.script_model", ""))
-                data["created_at"] = iso_now()
-                data["approved"] = False
-                # Models sometimes include a raw scenes key or extra observations; keep beats canonical.
-                if "beats" not in data and "scenes" in data:
-                    data["beats"] = data["scenes"]
-                beats = data.get("beats") if isinstance(data.get("beats"), list) else []
-                total_words = sum(len(str(b.get("narration") or "").split()) for b in beats if isinstance(b, dict))
-                data["estimated_seconds"] = estimate_duration(total_words, len(beats), cfg)
-
-                shape_errors, _warnings = validate_script_shape(data, cfg)
-                if shape_errors:
-                    reason = "Script check failed: " + " | ".join(shape_errors[:6])
-                    self.log(reason)
-                    self.state.mark_topic(key, title, status="rejected", reason=reason)
-                    rejection_reasons.append(f"{title}: {reason}")
-                    continue
-                recent = [v.get("features") for v in self.state.data.get("videos", [])[-2:] if v.get("features")]
-                var_errors = variety_violations(data, recent)
-                if var_errors:
-                    reason = "Variety check failed: " + " | ".join(var_errors)
+                errors: list[str] = []
+                data: dict[str, Any] | None = None
+                for try_no in range(2):
+                    # Second pass asks the model to fix its own script instead of dropping the topic.
+                    if try_no == 0:
+                        prompt = self.script_prompt(cand, research)
+                        temp = float(cfg.get("gemini.script_temperature", 0.95))
+                        purpose = "script"
+                    else:
+                        prompt = self.repair_prompt(data or {}, errors, research)
+                        temp = 0.35
+                        purpose = "script_repair"
+                        self.log("Asking for one corrected script: " + " | ".join(errors[:4]))
+                    raw = self.llm.generate_json(prompt, system=SYSTEM_SCRIPT_WRITER, purpose=purpose, temperature=temp)
+                    try:
+                        candidate_data = _as_script_dict(raw)
+                    except ValueError as exc:
+                        data = None
+                        errors = [f"Script JSON shape error: {exc}"]
+                        continue
+                    data = self._finalize_script_data(candidate_data, cand, research)
+                    shape_errors, _warnings = validate_script_shape(data, cfg)
+                    recent = [v.get("features") for v in self.state.data.get("videos", [])[-2:] if v.get("features")]
+                    var_errors = [] if shape_errors else variety_violations(data, recent)
+                    errors = shape_errors + var_errors
+                    if not errors:
+                        break
+                if errors or data is None:
+                    reason = "Script check failed: " + " | ".join(errors[:6])
                     self.log(reason)
                     self.state.mark_topic(key, title, status="rejected", reason=reason)
                     rejection_reasons.append(f"{title}: {reason}")

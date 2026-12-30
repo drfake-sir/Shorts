@@ -144,7 +144,6 @@ class GeminiClient:
                 )
                 text = getattr(response, "text", None)
                 last_exc = None
-                break
             except Exception as exc:  # noqa: BLE001 - SDK errors vary and may include request details
                 last_exc = exc
                 if attempt < len(backoff) and _is_transient(exc):
@@ -152,12 +151,24 @@ class GeminiClient:
                     time.sleep(backoff[attempt])
                     continue
                 break
+            if not text:
+                last_exc = LLMError(f"Gemini returned no text for {purpose}.")
+                break
+            try:
+                return parse_json_response(text)
+            except LLMError as exc:
+                last_exc = exc
+                if attempt < len(backoff):
+                    self.log(f"Gemini returned invalid JSON for {purpose}; retrying in {int(backoff[attempt])}s")
+                    time.sleep(backoff[attempt])
+                    continue
+                break
         if last_exc is not None:
             msg = redact(str(last_exc), [self.api_key])
+            if isinstance(last_exc, LLMError):
+                raise LLMError(f"Gemini call failed ({purpose}): {msg[:600]}") from last_exc
             raise LLMError(f"Gemini call failed ({purpose}): {type(last_exc).__name__}: {msg[:600]}") from last_exc
-        if not text:
-            raise LLMError(f"Gemini returned no text for {purpose}.")
-        return parse_json_response(text)
+        raise LLMError(f"Gemini returned no usable response for {purpose}.")
 
 
 def _is_transient(exc: Exception) -> bool:

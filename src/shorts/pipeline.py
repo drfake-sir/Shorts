@@ -482,15 +482,15 @@ class Pipeline:
         except ScriptRejected as exc:
             msg = f"No video was made: {exc}"
             self.log(msg)
-            new = self._alert_once("error", f"script_rejected:{today}:{slot_label}", "No script passed checks today", msg)
+            self._alert_once("error", f"script_rejected:{today}:{slot_label}", "No script passed checks today", msg)
             self.state.commit("chore: record rejected script run")
-            return 1 if new else 0
+            return 1
         except (LLMError, ResearchError) as exc:
             msg = f"Generation failed: {exc}"
             self.log(msg)
-            new = self._alert_once("error", f"generation:{type(exc).__name__}", "Video generation failed", msg)
+            self._alert_once("error", f"generation:{type(exc).__name__}", "Video generation failed", msg)
             self.state.commit("chore: record generation error")
-            return 1 if new else 0
+            return 1
 
         # 4-6. Backgrounds, characters, voice, captions, render, automatic checks.
         try:
@@ -498,9 +498,9 @@ class Pipeline:
         except Exception as exc:  # noqa: BLE001
             msg = f"Rendering or automatic quality checks failed for '{script.title}': {type(exc).__name__}: {self._clean(exc)}"
             self.log(msg)
-            new = self._alert_once("error", f"render:{type(exc).__name__}:{script.slug}", "Rendering failed or a quality check rejected the video", msg)
+            self._alert_once("error", f"render:{type(exc).__name__}:{script.slug}", "Rendering failed or a quality check rejected the video", msg)
             self.state.commit("chore: record render failure")
-            return 1 if new else 0
+            return 1
         out_path = Path(out_path)
         work_dir = self.cfg.path("render.work_dir") / script.slug
         payload = publishing_payload(script, self.cfg)
