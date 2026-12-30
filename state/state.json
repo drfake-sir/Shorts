@@ -7,16 +7,32 @@
       "date": "2026-12-30T08:48:28Z"
     }
   },
-  "rejected_topics": {},
+  "rejected_topics": {
+    "the taung child": {
+      "title": "The Taung Child",
+      "reason": "Script check failed: Hook has 9 words; maximum is 8. | Script has 64 words; need 78-112. | Estimated duration 27.39s is outside 30-40s.",
+      "date": "2026-12-30T08:50:59Z"
+    },
+    "the voynich manuscript": {
+      "title": "The Voynich Manuscript",
+      "reason": "Script check failed: Beat 1 has unknown camera 'slow_push'. | Beat 5 has unknown scene_type 'library'. | Script has 60 words; need 78-112. | Estimated duration 25.76s is outside 30-40s.",
+      "date": "2026-12-30T08:51:11Z"
+    },
+    "the disappearance of flight 19": {
+      "title": "The Disappearance of Flight 19",
+      "reason": "Source collection failed: No accessible independent second source found for: Larry Kusche",
+      "date": "2026-12-30T08:51:11Z"
+    }
+  },
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 8
+      "2026-12-30": 12
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798620507.0652068,
+  "gemini_last_call_epoch": 1798620672.5378351,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
