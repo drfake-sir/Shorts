@@ -9,11 +9,12 @@ It runs on **GitHub Actions**, so you do not need to keep a computer on. All pos
 uses the official YouTube Data API and the official Instagram content publishing API.
 There are no browser bots, scrapers or password logins.
 
-> **Status:** every phase is built and the automated tests pass. The sample MP4 was
-> rendered and checked on the development machine. Live YouTube/Instagram uploads,
-> real Gemini/FLUX calls and real OAuth tokens have **not** been run yet because they
-> need your accounts and keys. The YouTube public-upload test and the Instagram
-> configuration must be checked once with your accounts (see steps below).
+> **Status:** every phase is built and the automated tests pass. A full dry run on
+> GitHub Actions with the real Gemini API rendered and checked a sample video
+> (30 December 2026). GitHub Pages public hosting is enabled. Live YouTube/Instagram
+> uploads and real OAuth tokens have **not** been run yet because they need your
+> accounts and keys. The YouTube public-upload test and the Instagram configuration
+> must be checked once with your accounts (see steps below).
 
 ## What happens on each run
 
@@ -141,7 +142,7 @@ minutes; that is normal.
 
 The default model is `gemini-3.5-flash-lite` (the current stable low-cost/free-tier model
 in the official docs checked on 30 December 2026). Free-tier limits can change. As a
-safety guard, the pipeline makes at most **40 Gemini calls per day**, waits 4 seconds
+safety guard, the pipeline makes at most **60 Gemini calls per day**, waits 4 seconds
 between calls, and counts a call before sending it. One normal video uses about 3 calls:
 one for topics, one for the script and one for the fact-check. Rejected attempts use
 extra calls, up to 3 script attempts per run.
@@ -277,7 +278,7 @@ Instagram does not accept a file upload. It downloads the Reel from a public URL
 project uses **GitHub Pages**, which is free, needs no card, and serves MP4 files with the
 correct content type.
 
-Do this once, before your first real publish:
+Do this once, before your first real publish (already done for the current repository):
 
 1. In your repository, open the branch list (the button next to `main`), choose
    **New branch**, name it exactly **`gh-pages`** from `main`, and create it.
