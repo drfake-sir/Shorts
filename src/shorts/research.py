@@ -20,6 +20,8 @@ from .errors import ResearchError
 from .models import Source
 from .util import iso_now, utc_date
 
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+
 PUBLISHER_NAMES = {
     "britannica.com": "Encyclopaedia Britannica",
     "smithsonianmag.com": "Smithsonian Magazine",
