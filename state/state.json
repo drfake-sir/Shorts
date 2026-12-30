@@ -22,17 +22,107 @@
       "title": "The Disappearance of Flight 19",
       "reason": "Source collection failed: No accessible independent second source found for: Larry Kusche",
       "date": "2026-12-30T08:51:11Z"
+    },
+    "the disappearance of the franklin expedition": {
+      "title": "The Disappearance of the Franklin Expedition",
+      "reason": "Script check failed: loop_back must be true.",
+      "date": "2026-12-30T08:57:29Z"
+    },
+    "the dancing men ciphers": {
+      "title": "The Dancing Men Ciphers",
+      "reason": "Source collection failed: No accessible independent second source found for: The Adventure of the Dancing Men",
+      "date": "2026-12-30T08:57:30Z"
+    },
+    "the lost colony of roanoke": {
+      "title": "The Lost Colony of Roanoke",
+      "reason": "Script check failed: loop_back must be true. | Script has 71 words; need 78-112.",
+      "date": "2026-12-30T08:57:43Z"
+    },
+    "the beale ciphers": {
+      "title": "The Beale Ciphers",
+      "reason": "Source collection failed: No accessible independent second source found for: Beale ciphers",
+      "date": "2026-12-30T08:57:45Z"
+    },
+    "the cottingley fairies": {
+      "title": "The Cottingley Fairies",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:45Z"
+    },
+    "the mystery of the patomskiy crater": {
+      "title": "The Mystery of the Patomskiy Crater",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:45Z"
+    },
+    "the disappearance of ambrose bierce": {
+      "title": "The Disappearance of Ambrose Bierce",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:52Z"
+    },
+    "the mystery of the oera linda book": {
+      "title": "The Mystery of the Oera Linda Book",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:52Z"
+    },
+    "the tunguska event": {
+      "title": "The Tunguska Event",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:53Z"
+    },
+    "the case of the green children of woolpit": {
+      "title": "The Case of the Green Children of Woolpit",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:53Z"
+    },
+    "the lost roman 9th legion": {
+      "title": "The Lost Roman 9th Legion",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:53Z"
+    },
+    "the vinland map": {
+      "title": "The Vinland Map",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:57:53Z"
+    },
+    "the disappearance of the rms carmania s secret cargo": {
+      "title": "The Disappearance of the RMS Carmania's Secret Cargo",
+      "reason": "Source collection failed: No Wikipedia page found for: The Disappearance of the RMS Carmania's Secret Cargo",
+      "date": "2026-12-30T08:58:02Z"
+    },
+    "the mystery of the lead masks of vint m hill": {
+      "title": "The Mystery of the Lead Masks of Vintém Hill",
+      "reason": "Source collection failed: No accessible independent second source found for: Lead masks case",
+      "date": "2026-12-30T08:58:03Z"
+    },
+    "the phantom manuscript of the voynich castle": {
+      "title": "The Phantom Manuscript of the Voynich Castle",
+      "reason": "Source collection failed: No accessible independent second source found for: 2026 in hip-hop",
+      "date": "2026-12-30T08:58:05Z"
+    },
+    "the disappearance of percy fawcett s survey instruments": {
+      "title": "The Disappearance of Percy Fawcett's Survey Instruments",
+      "reason": "Source collection failed: No accessible independent second source found for: Amelia Earhart",
+      "date": "2026-12-30T08:58:08Z"
+    },
+    "the strange case of the tsarskoye selo amber panels": {
+      "title": "The Strange Case of the Tsarskoye Selo Amber Panels",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:58:08Z"
+    },
+    "the mystery of the ss baychimo s ghost voyage": {
+      "title": "The Mystery of the SS Baychimo's Ghost Voyage",
+      "reason": "Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php",
+      "date": "2026-12-30T08:58:08Z"
     }
   },
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 12
+      "2026-12-30": 24
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798620672.5378351,
+  "gemini_last_call_epoch": 1798621080.567453,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
@@ -51,16 +141,22 @@
       "at": "2026-12-30T08:48:33Z",
       "kind": "error",
       "message": "Rendering or automatic quality checks failed for 'The Mystery of the Vanishing Keepers on Eilean Mor': FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
+    },
+    {
+      "at": "2026-12-30T08:58:08Z",
+      "kind": "error",
+      "message": "No video was made: No script passed all checks after the allowed attempts. Last reasons: The Disappearance of Percy Fawcett's Survey Instruments: Source collection failed: No accessible independent second source found for: Amelia Earhart || The Strange Case of the Tsarskoye Selo Amber Panels: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php || The Mystery of the SS Baychimo's Ghost Voyage: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php"
     }
   ],
   "last_error": {
-    "at": "2026-12-30T08:48:33Z",
+    "at": "2026-12-30T08:58:08Z",
     "kind": "error",
-    "message": "Rendering or automatic quality checks failed for 'The Mystery of the Vanishing Keepers on Eilean Mor': FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
+    "message": "No video was made: No script passed all checks after the allowed attempts. Last reasons: The Disappearance of Percy Fawcett's Survey Instruments: Source collection failed: No accessible independent second source found for: Amelia Earhart || The Strange Case of the Tsarskoye Selo Amber Panels: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php || The Mystery of the SS Baychimo's Ghost Voyage: Source collection failed: HTTP 429 for https://en.wikipedia.org/w/api.php"
   },
   "last_success_at": null,
   "alert_dedupe": {
     "generation:LLMError": "2026-12-30T08:45:39Z",
-    "render:FileNotFoundError:flannan-isles-lighthouse": "2026-12-30T08:48:33Z"
+    "render:FileNotFoundError:flannan-isles-lighthouse": "2026-12-30T08:48:33Z",
+    "script_rejected:2026-12-30:dry-run": "2026-12-30T08:58:08Z"
   }
 }
