@@ -1,16 +1,22 @@
 {
   "version": 1,
-  "used_topics": {},
+  "used_topics": {
+    "the disappearance of the eilean more lighthouse keepers": {
+      "title": "The Disappearance of the Eilean More Lighthouse Keepers",
+      "slug": "flannan-isles-lighthouse",
+      "date": "2026-12-30T08:48:28Z"
+    }
+  },
   "rejected_topics": {},
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 4
+      "2026-12-30": 8
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798620339.5982285,
+  "gemini_last_call_epoch": 1798620507.0652068,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
@@ -24,15 +30,21 @@
       "at": "2026-12-30T08:45:39Z",
       "kind": "error",
       "message": "Generation failed: Gemini call failed (script): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "at": "2026-12-30T08:48:33Z",
+      "kind": "error",
+      "message": "Rendering or automatic quality checks failed for 'The Mystery of the Vanishing Keepers on Eilean Mor': FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
     }
   ],
   "last_error": {
-    "at": "2026-12-30T08:45:39Z",
+    "at": "2026-12-30T08:48:33Z",
     "kind": "error",
-    "message": "Generation failed: Gemini call failed (script): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "message": "Rendering or automatic quality checks failed for 'The Mystery of the Vanishing Keepers on Eilean Mor': FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
   },
   "last_success_at": null,
   "alert_dedupe": {
-    "generation:LLMError": "2026-12-30T08:45:39Z"
+    "generation:LLMError": "2026-12-30T08:45:39Z",
+    "render:FileNotFoundError:flannan-isles-lighthouse": "2026-12-30T08:48:33Z"
   }
 }
