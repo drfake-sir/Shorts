@@ -64,8 +64,10 @@ cloudflare:
   enabled: true
 
 research:
-  user_agent: "EchoesInTimeShorts/1.0 (educational history videos; contact: channel owner)"
+  # Wikipedia asks API users to identify themselves with a link or contact.
+  user_agent: "EchoesInTimeShorts/1.0 (https://github.com/drfake-sir/Shorts; educational history videos)"
   timeout_seconds: 25
+  min_seconds_between_requests: 0.6
   max_source_chars: 9000
   # A second source must come from one of these independent, reliable publishers.
   second_source_domains:

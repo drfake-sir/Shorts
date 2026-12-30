@@ -7,6 +7,7 @@ instruction by this code or by the prompts.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -96,10 +97,13 @@ def extract_page_text(html: str, max_chars: int = 5000) -> tuple[str, str]:
 
 
 class ResearchClient:
-    def __init__(self, cfg: Settings, *, log=print, http_get: Callable[..., Any] | None = None):
+    def __init__(self, cfg: Settings, *, log=print, http_get: Callable[..., Any] | None = None, sleep: Callable[[float], None] | None = None):
         self.cfg = cfg
         self.log = log
         self._get = http_get or requests.get
+        self._sleep = sleep or time.sleep
+        self._last_request_at = 0.0
+        self.min_interval = float(cfg.get("research.min_seconds_between_requests", 0.6))
         self.timeout = int(cfg.get("research.timeout_seconds", 25))
         self.max_chars = int(cfg.get("research.max_source_chars", 9000))
         self.user_agent = (cfg.env.get("WIKIPEDIA_USER_AGENT") or "").strip() or str(cfg.get("research.user_agent", ""))
@@ -108,11 +112,35 @@ class ResearchClient:
         h = {"User-Agent": self.user_agent, "Accept-Language": "en-US,en;q=0.8"}
         if headers:
             h.update(headers)
-        resp = self._get(url, params=params, headers=h, timeout=self.timeout)
-        code = getattr(resp, "status_code", 200)
-        if code != 200:
+        waits = [3.0, 8.0, 20.0]
+        for attempt in range(len(waits) + 1):
+            # Be polite to Wikipedia and publisher sites when several pages are fetched in a row.
+            gap = self.min_interval - (time.monotonic() - self._last_request_at)
+            if gap > 0:
+                self._sleep(min(gap, 5.0))
+            self._last_request_at = time.monotonic()
+            try:
+                resp = self._get(url, params=params, headers=h, timeout=self.timeout)
+            except requests.RequestException as exc:
+                if attempt < len(waits):
+                    self._sleep(waits[attempt])
+                    continue
+                raise ResearchError(f"Request failed for {url}: {type(exc).__name__}") from exc
+            code = getattr(resp, "status_code", 200)
+            if code == 200:
+                return resp
+            if code in {429, 500, 502, 503, 504} and attempt < len(waits):
+                wait = waits[attempt]
+                try:
+                    retry_after = float((getattr(resp, "headers", {}) or {}).get("retry-after", 0) or 0)
+                    wait = max(wait, min(retry_after, 30.0))
+                except (TypeError, ValueError):
+                    pass
+                self.log(f"Source site busy (HTTP {code}); waiting {wait:g}s before retry {attempt + 1}/{len(waits)}")
+                self._sleep(wait)
+                continue
             raise ResearchError(f"HTTP {code} for {url}")
-        return resp
+        raise ResearchError(f"No response for {url}")
 
     def _wiki_json(self, params: dict[str, Any]) -> dict[str, Any]:
         p = {"format": "json", "formatversion": "2"}
