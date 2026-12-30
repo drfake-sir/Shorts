@@ -1,0 +1,84 @@
+name: Weekly Stats and Feedback
+
+# Monday 03:30 UTC = Monday 09:00 India time.
+# Also acts as a weekly heartbeat commit, so GitHub does not disable the schedule
+# after 60 days without repository activity.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-weekly
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+  GH_TOKEN: ${{ github.token }}
+  GITHUB_REPOSITORY: ${{ github.repository }}
+  AUTO_COMMIT_STATE: "true"
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+  INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+  INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+  GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+  ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+  SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  SMTP_FROM: ${{ secrets.SMTP_FROM }}
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository (with state)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run weekly stats
+        id: weekly
+        run: |
+          set +e
+          python -m shorts.cli run --mode weekly
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "Weekly exit code: $code"
+          exit 0
+
+      - name: Save state and feedback
+        if: always()
+        run: |
+          set -e
+          git add -A state
+          if git diff --cached --quiet; then
+            echo "No state changes to save."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: weekly stats and feedback"
+          git pull --rebase --autostash origin HEAD || true
+          git push origin HEAD
+
+      - name: Report weekly failure
+        if: always() && steps.weekly.outputs.exit_code != '0'
+        run: |
+          echo "Weekly stats failed with exit code ${{ steps.weekly.outputs.exit_code }}. See the log above."
+          exit 1

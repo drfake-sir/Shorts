@@ -1,0 +1,181 @@
+# All limits and names are settings, not code. Re-check official docs before changing them.
+channel:
+  name: "Echoes in Time"
+  handle: "@EchoesInTimeShorts"
+  language: "en"
+
+# One switch: PAUSE_ALL=true in the environment (or a GitHub repository variable)
+# stops everything. config.paused also works for a committed pause.
+paused: false
+
+schedule:
+  timezone: "Asia/Kolkata"
+  # VIDEOS_PER_DAY env or repository variable overrides this. Allowed range: 1-5.
+  videos_per_day: 1
+  max_videos_per_day: 5
+  # Posts are spread evenly between these local times.
+  active_start_hour: 8
+  active_end_hour: 22
+  # A late GitHub runner can still use a slot up to this many minutes after its time.
+  late_grace_minutes: 180
+
+content:
+  min_seconds: 30
+  max_seconds: 40
+  min_beats: 5
+  max_beats: 6
+  min_words: 78
+  max_words: 112
+  max_hook_words: 8
+  made_for_kids: false
+  target_audience: "teens and adults, not children"
+  max_attempts: 3
+  candidate_topics_per_call: 6
+
+checking:
+  # Each score is out of 10. Reject anything below its threshold.
+  thresholds:
+    hook: 7
+    clarity: 7
+    safety: 9
+    originality: 7
+    factual: 9
+  # Any "unsupported" or "uncertain" claim is rejected, regardless of score.
+
+gemini:
+  script_model: "gemini-3.5-flash-lite"
+  check_model: "gemini-3.5-flash-lite"
+  script_temperature: 0.95
+  check_temperature: 0.1
+  max_output_tokens: 8192
+  # Self-imposed free-tier guard. Check your own AI Studio rate-limit page.
+  # The free tier changes; this guard is deliberately low.
+  daily_call_limit: 40
+  seconds_between_calls: 4.0
+
+cloudflare:
+  model: "@cf/black-forest-labs/flux-1-schnell"
+  daily_neuron_limit: 10000
+  # 1024x1024 = four 512x512 tiles (4.80 each) + four steps (9.60 each) = 57.6.
+  # Round up so the guard stops early rather than at the limit.
+  neurons_per_image_estimate: 64
+  reserve_neurons: 500
+  max_backgrounds_per_video: 6
+  enabled: true
+
+research:
+  user_agent: "EchoesInTimeShorts/1.0 (educational history videos; contact: channel owner)"
+  timeout_seconds: 25
+  max_source_chars: 9000
+  # A second source must come from one of these independent, reliable publishers.
+  second_source_domains:
+    - "britannica.com"
+    - "smithsonianmag.com"
+    - "si.edu"
+    - "history.com"
+    - "nationalgeographic.com"
+    - "bbc.com"
+    - "bbc.co.uk"
+    - "nasa.gov"
+    - "noaa.gov"
+    - "loc.gov"
+    - "archives.gov"
+    - "rmg.co.uk"
+    - "royalmuseumsgreenwich.org.uk"
+    - "sciencemuseum.org.uk"
+    - "nature.com"
+    - "science.org"
+    - "pbs.org"
+    - "historyextra.com"
+    - "thecanadianencyclopedia.ca"
+    - "australian.museum"
+
+voice:
+  # auto: try Edge TTS, then the offline Piper fallback. Other values: edge, piper.
+  # Edge TTS is an unofficial endpoint and has no confirmed commercial licence.
+  # Set VOICE_PROVIDER=piper for a fully offline, commercially safe voice.
+  provider: "auto"
+  edge_voice: "en-US-GuyNeural"
+  edge_rate: "+8%"
+  edge_pitch: "+0Hz"
+  piper_voice: "en_US-ljspeech-high"
+  piper_voice_url_base: "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/high"
+  piper_model_dir: ".cache/piper"
+  gap_seconds: 0.18
+  tail_seconds: 0.55
+
+captions:
+  # whisper: use faster-whisper timestamps, but always draw the script's own words.
+  # proportional: free, no model, less exact.
+  aligner: "whisper"
+  whisper_model: "tiny.en"
+  whisper_cache: ".cache/whisper"
+  max_words: 4
+  min_words: 2
+  font: "assets/fonts/Anton-Regular.ttf"
+  font_size: 112
+  line_spacing: 6
+  # Safe area for captions, away from app buttons and the bottom caption UI.
+  safe_left: 56
+  safe_right: 920
+  safe_top: 1300
+  safe_bottom: 1620
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20
+  preset: "medium"
+  audio_bitrate: "192k"
+  work_dir: ".work"
+  outputs_dir: "outputs"
+  background_cache: ".cache/backgrounds"
+  label_top: 166
+
+youtube:
+  # Start private. Run the youtube-test workflow to unlock public uploads.
+  privacy_status: "private"
+  public_after_test: true
+  category_id: "27"
+  made_for_kids: false
+  notify_subscribers: true
+  title_max_chars: 90
+  description_max_chars: 4500
+  max_tags: 8
+
+instagram:
+  graph_version: "v27.0"
+  # instagram_login uses graph.instagram.com. facebook_login uses graph.facebook.com.
+  api_style: "instagram_login"
+  share_to_feed: true
+  refresh_after_days: 20
+  poll_seconds: 5
+  poll_timeout_seconds: 300
+  caption_max_chars: 2200
+  max_posts_per_day: 5
+
+hosting:
+  # github_pages is free and serves MP4 as video/mp4. It needs Pages enabled once.
+  provider: "github_pages"
+  branch: "gh-pages"
+  media_subdir: "media"
+  # Public base URL, for example https://OWNER.github.io/REPO/media
+  public_base_url: ""
+  keep_media_days: 3
+  repo_dir: ".cache/pages-repo"
+
+analytics:
+  youtube_analytics: true
+  lookback_days: 28
+  min_sample_for_preference: 2
+
+alerts:
+  # Optional SMTP email. If empty, a failed GitHub Actions run is the alert.
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_from: ""
+
+state:
+  path: "state/state.json"
+  feedback_path: "state/feedback.json"

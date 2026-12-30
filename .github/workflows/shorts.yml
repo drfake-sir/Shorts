@@ -1,0 +1,155 @@
+name: Daily Shorts
+
+# Runs every 15 minutes. The Python code checks the India-time posting slots,
+# so most runs exit quickly without doing anything.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to do"
+        type: choice
+        default: daily
+        options:
+          - daily
+          - dry-run
+          - run-now
+          - youtube-test
+          - resume
+          - pause
+          - weekly
+          - demo
+          - status
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-daily
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+  # Automatic values from GitHub (GH_TOKEN is the short-lived built-in token).
+  GH_TOKEN: ${{ github.token }}
+  GITHUB_REPOSITORY: ${{ github.repository }}
+  AUTO_COMMIT_STATE: "true"
+  # Repository variables (Settings > Secrets and variables > Actions > Variables).
+  # Empty values are ignored by the config loader.
+  VIDEOS_PER_DAY: ${{ vars.VIDEOS_PER_DAY }}
+  PAUSE_ALL: ${{ vars.PAUSE_ALL }}
+  VOICE_PROVIDER: ${{ vars.VOICE_PROVIDER }}
+  CLOUDFLARE_IMAGES: ${{ vars.CLOUDFLARE_IMAGES }}
+  CAPTION_ALIGNER: ${{ vars.CAPTION_ALIGNER }}
+  YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
+  # Secrets. Never put values in this file.
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+  INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+  INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+  GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+  ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+  SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  SMTP_FROM: ${{ secrets.SMTP_FROM }}
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Check out repository (with state)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check ffmpeg
+        run: ffmpeg -version | head -n 1
+
+      - name: Restore voice and caption model caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/whisper
+            .cache/piper
+          key: speech-models-${{ runner.os }}-${{ hashFiles('config.yaml', 'requirements.txt') }}
+          restore-keys: |
+            speech-models-${{ runner.os }}-
+
+      - name: Choose run mode
+        id: mode
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$INPUT_MODE" ]; then
+            echo "mode=$INPUT_MODE" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run pipeline
+        id: pipeline
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set +e
+          if [ "$MODE" = "demo" ]; then
+            python -m shorts.cli render --script examples/mary_celeste.json --out outputs/mary-celeste.mp4
+          elif [ "$MODE" = "status" ]; then
+            python -m shorts.cli status
+          else
+            python -m shorts.cli run --mode "$MODE"
+          fi
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "Pipeline exit code: $code"
+          exit 0
+
+      - name: Keep dry-run video for download
+        if: always() && steps.mode.outputs.mode == 'dry-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-video-${{ github.run_number }}
+          path: |
+            outputs/*.mp4
+            .work/*/quality_report.json
+            .work/*/script.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Save any uncommitted state
+        if: always()
+        run: |
+          set -e
+          git add -A state
+          if git diff --cached --quiet; then
+            echo "No state changes to save."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: save pipeline state (run ${{ github.run_number }})"
+          git pull --rebase --autostash origin HEAD || true
+          git push origin HEAD
+
+      - name: Report pipeline failure
+        if: always() && steps.pipeline.outputs.exit_code != '0'
+        run: |
+          echo "Pipeline failed with exit code ${{ steps.pipeline.outputs.exit_code }}. See the log above and state alerts."
+          exit 1

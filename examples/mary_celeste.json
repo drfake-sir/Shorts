@@ -1,0 +1,107 @@
+{
+  "slug": "mary-celeste",
+  "title": "The Ship That Sailed With No One Aboard",
+  "topic": "Mary Celeste",
+  "topic_key": "mary celeste",
+  "topic_category": "maritime_mystery",
+  "hook_style": "shocking_fact",
+  "narrative_structure": "scene_then_theory",
+  "opening_scene": "ship_deck",
+  "camera_style": "mixed_zoom_pan",
+  "language": "en",
+  "made_for_kids": false,
+  "age_range": "13+",
+  "estimated_seconds": 34,
+  "generator": "hand-written-phase-1",
+  "loop_back": true,
+  "realistic_scenes": false,
+  "disclosure_note": "Stylized code-drawn stickman animation and procedural painted backgrounds. Synthetic voice.",
+  "hashtags": ["#Shorts", "#History", "#Mystery", "#MaryCeleste", "#TrueStory"],
+  "description": "In 1872, the Mary Celeste was found drifting in the Atlantic with ten people missing. This short looks at what was still on board and one leading theory.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Mary Celeste",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-30",
+      "excerpt": "Mary Celeste was an American merchant brigantine found abandoned and adrift in the Atlantic Ocean on December 4, 1872. She had left New York on November 7 with seven crew and Captain Benjamin Briggs, his wife Sarah, and their two-year-old daughter Sophia. Her cargo was 1,701 barrels of industrial alcohol. The ship's single yawl was missing. Food and water were aboard. A theory suggests alcohol fumes or fears of an explosion may have caused the crew to abandon ship."
+    },
+    {
+      "id": "S2",
+      "title": "Mary Celeste",
+      "url": "https://www.britannica.com/topic/Mary-Celeste",
+      "publisher": "Encyclopaedia Britannica",
+      "accessed": "2026-12-30",
+      "excerpt": "The American brigantine Mary Celeste was found abandoned in the Atlantic Ocean in December 1872. Captain Benjamin Briggs, his family, and the crew were missing. The ship was brought to Gibraltar. Its cargo and supplies were largely intact, while a lifeboat was absent. Suggested explanations include alcohol fumes, panic, or a decision to abandon ship."
+    }
+  ],
+  "beats": [
+    {
+      "narration": "Ten people vanished. Their ship kept sailing.",
+      "label": "NO TRACE",
+      "scene_type": "ship_deck",
+      "camera": "crash_zoom",
+      "palette": "storm_grey",
+      "characters": [],
+      "prompt": "Empty wooden sailing ship deck on a rough grey-blue Atlantic, a stormy sunrise behind the mast, vertical cinematic painting"
+    },
+    {
+      "narration": "December 1872. The Mary Celeste is found drifting in the Atlantic Ocean, with no one on board.",
+      "label": "ATLANTIC · DEC 1872",
+      "scene_type": "ship_found",
+      "camera": "pan_left",
+      "palette": "cold_blue",
+      "characters": [
+        {"costume": "captain", "role": "rescuer", "x": 0.30, "feet_y": 0.635, "height": 0.255, "expression": "surprised", "pose": "point", "facing": 1}
+      ],
+      "prompt": "Two sailing ships on a cold blue Atlantic, one small and distant, an empty deck and torn sail, vertical cinematic painting"
+    },
+    {
+      "narration": "Ten people are missing: seven crew, the captain, his wife, and their little girl.",
+      "label": "TEN ABOARD",
+      "scene_type": "missing_crew",
+      "camera": "tilt_up",
+      "palette": "dusk_violet",
+      "characters": [
+        {"costume": "captain", "role": "captain", "x": 0.17, "feet_y": 0.66, "height": 0.265, "expression": "worried", "pose": "down", "facing": 1},
+        {"costume": "victorian_dress", "role": "wife", "x": 0.40, "feet_y": 0.66, "height": 0.245, "expression": "worried", "pose": "down", "facing": 1},
+        {"costume": "child", "role": "daughter", "x": 0.615, "feet_y": 0.66, "height": 0.165, "expression": "neutral", "pose": "down", "facing": 1},
+        {"costume": "sailor", "role": "crew", "x": 0.82, "feet_y": 0.66, "height": 0.245, "expression": "worried", "pose": "down", "facing": -1}
+      ],
+      "prompt": "Dusk violet harbor and an old wooden deck in fog, lantern glow, empty mood, vertical cinematic painting"
+    },
+    {
+      "narration": "The food and cargo are still on board. The small lifeboat is gone.",
+      "label": "CARGO STILL ABOARD",
+      "scene_type": "cargo_hold",
+      "camera": "sweep_right",
+      "palette": "amber_hold",
+      "characters": [],
+      "prompt": "Wooden ship hold with strapped barrels and food crates, warm lantern light, empty lifeboat rack, vertical cinematic painting"
+    },
+    {
+      "narration": "One theory: fumes from the alcohol cargo made the captain fear an explosion.",
+      "label": "ONE THEORY",
+      "scene_type": "captain_barrels",
+      "camera": "push_in",
+      "palette": "ember_dusk",
+      "characters": [
+        {"costume": "captain", "role": "captain", "x": 0.34, "feet_y": 0.65, "height": 0.29, "expression": "worried", "pose": "point", "facing": 1}
+      ],
+      "prompt": "A ship hold with open wooden alcohol barrels and curling vapor, warm ember light, vertical cinematic painting"
+    },
+    {
+      "narration": "So they may have escaped in the lifeboat, into the fog. Or was it something else? Because...",
+      "label": "INTO THE FOG",
+      "scene_type": "rowboat_fog",
+      "camera": "pull_out",
+      "palette": "fog_grey",
+      "characters": [
+        {"costume": "captain", "role": "captain", "x": 0.41, "feet_y": 0.655, "height": 0.23, "expression": "worried", "pose": "row", "facing": 1},
+        {"costume": "sailor", "role": "crew", "x": 0.57, "feet_y": 0.655, "height": 0.215, "expression": "worried", "pose": "row", "facing": -1}
+      ],
+      "prompt": "A small wooden rowboat leaving a tall sailing ship and fading into thick grey fog on a calm sea, vertical cinematic painting"
+    }
+  ]
+}

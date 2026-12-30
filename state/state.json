@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "used_topics": {},
+  "rejected_topics": {},
+  "videos": [],
+  "usage": {
+    "gemini": {},
+    "cloudflare": {}
+  },
+  "slots_claimed": {},
+  "gemini_last_call_epoch": 0.0,
+  "paused_uploading": false,
+  "pause_reason": null,
+  "paused_at": null,
+  "youtube_verified": false,
+  "youtube_verified_at": null,
+  "youtube_channel_id": null,
+  "instagram_token_refreshed_at": null,
+  "instagram_token_checked_at": null,
+  "alerts": [],
+  "last_error": null,
+  "last_success_at": null
+}
