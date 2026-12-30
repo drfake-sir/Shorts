@@ -591,18 +591,24 @@
       "at": "2026-12-30T09:05:11Z",
       "kind": "error",
       "message": "Generation failed: Gemini daily call guard reached (40/40). Try again tomorrow."
+    },
+    {
+      "at": "2026-12-30T16:32:47Z",
+      "kind": "error",
+      "message": "Neither YouTube nor Instagram is connected. Add credentials (or run dry-run). No video was generated."
     }
   ],
   "last_error": {
-    "at": "2026-12-30T09:05:11Z",
+    "at": "2026-12-30T16:32:47Z",
     "kind": "error",
-    "message": "Generation failed: Gemini daily call guard reached (40/40). Try again tomorrow."
+    "message": "Neither YouTube nor Instagram is connected. Add credentials (or run dry-run). No video was generated."
   },
   "last_success_at": null,
   "alert_dedupe": {
     "generation:LLMError": "2026-12-30T08:45:39Z",
     "render:FileNotFoundError:flannan-isles-lighthouse": "2026-12-30T08:48:33Z",
     "script_rejected:2026-12-30:dry-run": "2026-12-30T08:58:08Z",
-    "generation:LLMBudgetError": "2026-12-30T09:05:11Z"
+    "generation:LLMBudgetError": "2026-12-30T09:05:11Z",
+    "config:no_platforms": "2026-12-30T16:32:47Z"
   }
 }
