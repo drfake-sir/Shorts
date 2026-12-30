@@ -117,29 +117,52 @@ class GeminiClient:
         max_tokens = int(self.cfg.get("gemini.max_output_tokens", 8192)) if max_output_tokens is None else int(max_output_tokens)
 
         # Record the call before sending it, so a timeout still counts against the free guard.
-        self.state.add_usage("gemini", 1)
-        self.state.data["gemini_last_call_epoch"] = time.time()
-        self.state.save()
-        self.log(f"Gemini call: {purpose} ({chosen_model}); today {self.state.usage_on('gemini')}/{self.cfg.get('gemini.daily_call_limit')}")
-        try:
-            from google import genai
-            from google.genai import types
+        # Busy or temporary server errors get up to two more tries with a pause.
+        backoff = [5.0, 20.0]
+        last_exc: Exception | None = None
+        text = None
+        for attempt in range(len(backoff) + 1):
+            self._guard_budget()
+            self.state.add_usage("gemini", 1)
+            self.state.data["gemini_last_call_epoch"] = time.time()
+            self.state.save()
+            self.log(f"Gemini call: {purpose} ({chosen_model}); today {self.state.usage_on('gemini')}/{self.cfg.get('gemini.daily_call_limit')}")
+            try:
+                from google import genai
+                from google.genai import types
 
-            client = genai.Client(api_key=self.api_key)
-            response = client.models.generate_content(
-                model=chosen_model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system,
-                    temperature=temp,
-                    max_output_tokens=max_tokens,
-                    response_mime_type="application/json",
-                ),
-            )
-            text = getattr(response, "text", None)
-        except Exception as exc:  # noqa: BLE001 - SDK errors vary and may include request details
-            msg = redact(str(exc), [self.api_key])
-            raise LLMError(f"Gemini call failed ({purpose}): {type(exc).__name__}: {msg[:600]}") from exc
+                client = genai.Client(api_key=self.api_key)
+                response = client.models.generate_content(
+                    model=chosen_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system,
+                        temperature=temp,
+                        max_output_tokens=max_tokens,
+                        response_mime_type="application/json",
+                    ),
+                )
+                text = getattr(response, "text", None)
+                last_exc = None
+                break
+            except Exception as exc:  # noqa: BLE001 - SDK errors vary and may include request details
+                last_exc = exc
+                if attempt < len(backoff) and _is_transient(exc):
+                    self.log(f"Gemini temporary error ({type(exc).__name__}); retrying in {int(backoff[attempt])}s")
+                    time.sleep(backoff[attempt])
+                    continue
+                break
+        if last_exc is not None:
+            msg = redact(str(last_exc), [self.api_key])
+            raise LLMError(f"Gemini call failed ({purpose}): {type(last_exc).__name__}: {msg[:600]}") from last_exc
         if not text:
             raise LLMError(f"Gemini returned no text for {purpose}.")
         return parse_json_response(text)
+
+
+def _is_transient(exc: Exception) -> bool:
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    if isinstance(code, int) and code in {429, 500, 502, 503, 504}:
+        return True
+    msg = str(exc).upper()
+    return any(tok in msg for tok in ("503", "UNAVAILABLE", "502", "504", "429", "RESOURCE_EXHAUSTED", "INTERNAL", "TIMEOUT", "DEADLINE_EXCEEDED"))
