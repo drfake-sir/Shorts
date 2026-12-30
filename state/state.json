@@ -5,12 +5,12 @@
   "videos": [],
   "usage": {
     "gemini": {
-      "2026-12-30": 2
+      "2026-12-30": 4
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798620255.6108162,
+  "gemini_last_call_epoch": 1798620339.5982285,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
@@ -19,7 +19,20 @@
   "youtube_channel_id": null,
   "instagram_token_refreshed_at": null,
   "instagram_token_checked_at": null,
-  "alerts": [],
-  "last_error": null,
-  "last_success_at": null
+  "alerts": [
+    {
+      "at": "2026-12-30T08:45:39Z",
+      "kind": "error",
+      "message": "Generation failed: Gemini call failed (script): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "last_error": {
+    "at": "2026-12-30T08:45:39Z",
+    "kind": "error",
+    "message": "Generation failed: Gemini call failed (script): ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  "last_success_at": null,
+  "alert_dedupe": {
+    "generation:LLMError": "2026-12-30T08:45:39Z"
+  }
 }
