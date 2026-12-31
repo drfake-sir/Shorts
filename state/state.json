@@ -586,7 +586,7 @@
       "topic_key": "1896 st. louis–east st. louis tornado",
       "created_at": "2026-12-31T10:09:42Z",
       "publish": true,
-      "status": "pending",
+      "status": "published",
       "local_path": "outputs/1896-st-louis-tornado-mystery.mp4",
       "features": {
         "topic_category": "natural_mystery",
@@ -915,12 +915,15 @@
       },
       "media_url": null,
       "youtube": {
-        "status": "pending",
-        "attempts": 0,
+        "status": "uploaded",
+        "attempts": 1,
         "last_error": null,
         "last_error_code": null,
-        "last_attempt_at": null,
-        "uploaded_at": null
+        "last_attempt_at": "2026-12-31T10:09:43Z",
+        "uploaded_at": "2026-12-31T10:09:46Z",
+        "video_id": "iRXGpv2bcv0",
+        "url": "https://www.youtube.com/shorts/iRXGpv2bcv0",
+        "privacy_status": "public"
       },
       "instagram": {
         "status": "not_configured",
