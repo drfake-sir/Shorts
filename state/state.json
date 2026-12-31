@@ -566,9 +566,9 @@
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
-  "youtube_verified": false,
-  "youtube_verified_at": null,
-  "youtube_channel_id": null,
+  "youtube_verified": true,
+  "youtube_verified_at": "2026-12-31T10:04:21Z",
+  "youtube_channel_id": "UC6RjocklHLzc5dyy9p2OZkA",
   "instagram_token_refreshed_at": null,
   "instagram_token_checked_at": null,
   "alerts": [
