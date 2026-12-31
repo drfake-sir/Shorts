@@ -204,6 +204,7 @@ class CaptionChunk:
     start: float
     end: float
     beat_index: int
+    words: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

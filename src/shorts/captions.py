@@ -229,6 +229,10 @@ def build_captions(
             n = len(text.split())
             start_local = timings[idx][0]
             end_local = timings[idx + n - 1][1]
+            raw_words = [
+                {"text": word, "start": beat_start + timings[idx + j][0], "end": beat_start + timings[idx + j][1]}
+                for j, word in enumerate(text.split())
+            ]
             idx += n
             start = beat_start + start_local
             end = beat_start + end_local
@@ -238,9 +242,22 @@ def build_captions(
             start = max(start, last_end)
             if end <= start:
                 end = start + 0.05
-            chunks.append(CaptionChunk(text=text, start=round(start, 3), end=round(end, 3), beat_index=i))
+            words = _clamp_word_times(raw_words, start, end)
+            chunks.append(CaptionChunk(text=text, start=round(start, 3), end=round(end, 3), beat_index=i, words=words))
             last_end = end
     return chunks
+
+
+def _clamp_word_times(entries: list[dict[str, Any]], start: float, end: float) -> list[dict[str, Any]]:
+    """Keep each word timing inside its caption chunk and in a safe order."""
+    out: list[dict[str, Any]] = []
+    prev = start
+    for entry in entries:
+        ws = max(prev, min(end, float(entry["start"])))
+        we = max(ws, min(end, float(entry["end"])))
+        out.append({"text": str(entry["text"]), "start": round(ws, 3), "end": round(we, 3)})
+        prev = ws
+    return out
 
 
 def save_captions(chunks: list[CaptionChunk], path: Path) -> None:

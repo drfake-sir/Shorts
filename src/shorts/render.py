@@ -21,9 +21,17 @@ from .util import atomic_write_json, iso_now, run_command
 from .voice import synthesize_narration
 
 
+_FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
+
+
 def _font(cfg: Settings, size: int) -> ImageFont.FreeTypeFont:
-    font_path = cfg.path("captions.font")
-    return ImageFont.truetype(str(font_path), size)
+    font_path = str(cfg.path("captions.font"))
+    key = (font_path, size)
+    font = _FONT_CACHE.get(key)
+    if font is None:
+        font = ImageFont.truetype(font_path, size)
+        _FONT_CACHE[key] = font
+    return font
 
 
 def _balanced_wrap(text: str, font: ImageFont.FreeTypeFont, max_width: int, stroke_width: int) -> list[str]:
@@ -141,17 +149,98 @@ def caption_layout(text: str, cfg: Settings, width: int, height: int) -> tuple[l
     return _layout_at_size(text, cfg, width, height, min_size)
 
 
-def draw_caption(draw: ImageDraw.ImageDraw, chunk: CaptionChunk, cfg: Settings, width: int, height: int) -> list[float]:
+def _pop_scale(elapsed: float, seconds: float, start_scale: float) -> float:
+    """Ease-out-back spring: starts small, overshoots a little, settles at 1.0."""
+    if seconds <= 0 or elapsed >= seconds:
+        return 1.0
+    p = max(0.0, min(1.0, elapsed / seconds))
+    c1 = 1.70158
+    c3 = c1 + 1.0
+    back = 1.0 + c3 * (p - 1.0) ** 3 + c1 * (p - 1.0) ** 2
+    return start_scale + (1.0 - start_scale) * back
+
+
+def _highlight_color(cfg: Settings) -> tuple[int, int, int]:
+    raw = cfg.get("captions.highlight_color", [236, 190, 92])
+    try:
+        rgb = [max(0, min(255, int(v))) for v in list(raw)[:3]]
+        if len(rgb) == 3:
+            return rgb[0], rgb[1], rgb[2]
+    except Exception:  # noqa: BLE001 - bad config falls back to the accent colour
+        pass
+    return 236, 190, 92
+
+
+def _draw_word(
+    draw: ImageDraw.ImageDraw,
+    word: str,
+    x: float,
+    y: float,
+    font: ImageFont.FreeTypeFont,
+    size: int,
+    scale: float,
+    fill: tuple[int, int, int, int],
+    stroke: int,
+    shadow: int,
+    s: float,
+    cfg: Settings,
+) -> None:
+    if scale > 1.001 or scale < 0.999:
+        base_box = draw.textbbox((0, 0), word, font=font, stroke_width=stroke)
+        cx = x + (base_box[0] + base_box[2]) / 2.0
+        cy = y + (base_box[1] + base_box[3]) / 2.0
+        sfont = _font(cfg, max(8, int(round(size * scale))))
+        sbox = draw.textbbox((0, 0), word, font=sfont, stroke_width=stroke)
+        sx = cx - (sbox[0] + sbox[2]) / 2.0
+        sy = cy - (sbox[1] + sbox[3]) / 2.0
+        draw.text((sx + shadow, sy + shadow + int(2 * s)), word, font=sfont, fill=(0, 0, 0, 190), stroke_width=stroke, stroke_fill=(0, 0, 0, 190))
+        draw.text((sx, sy), word, font=sfont, fill=fill, stroke_width=stroke, stroke_fill=(8, 8, 12, 255))
+        return
+    draw.text((x + shadow, y + shadow + int(2 * s)), word, font=font, fill=(0, 0, 0, 190), stroke_width=stroke, stroke_fill=(0, 0, 0, 190))
+    draw.text((x, y), word, font=font, fill=fill, stroke_width=stroke, stroke_fill=(8, 8, 12, 255))
+
+
+def draw_caption(draw: ImageDraw.ImageDraw, chunk: CaptionChunk, cfg: Settings, width: int, height: int, t: float | None = None) -> list[float]:
     s = width / 1080.0
     font_size = max(12, int(round(float(cfg.get("captions.font_size", 112)) * s)))
     stroke = max(3, int(round(10 * s)))
     shadow = max(2, int(round(5 * s)))
     font = _font(cfg, font_size)
     placements, ink_box = caption_layout(chunk.text, cfg, width, height)
+    words = getattr(chunk, "words", None) or []
+    animate = (
+        t is not None
+        and bool(cfg.get("captions.word_by_word", True))
+        and len(words) == len(chunk.text.split())
+    )
+    if not animate:
+        for p in placements:
+            draw.text((p["x"] + shadow, p["y"] + shadow + int(2 * s)), p["text"], font=font, fill=(0, 0, 0, 190), stroke_width=stroke, stroke_fill=(0, 0, 0, 190))
+        for p in placements:
+            draw.text((p["x"], p["y"]), p["text"], font=font, fill=(255, 255, 255, 255), stroke_width=stroke, stroke_fill=(8, 8, 12, 255))
+        return [round(float(v), 2) for v in ink_box]
+
+    start_scale = float(cfg.get("captions.pop_scale", 0.72))
+    pop_seconds = float(cfg.get("captions.pop_seconds", 0.22))
+    hi = _highlight_color(cfg)
+    wi = 0
+    # Pass 1: words that are already spoken; upcoming words stay hidden.
     for p in placements:
-        draw.text((p["x"] + shadow, p["y"] + shadow + int(2 * s)), p["text"], font=font, fill=(0, 0, 0, 190), stroke_width=stroke, stroke_fill=(0, 0, 0, 190))
-    for p in placements:
-        draw.text((p["x"], p["y"]), p["text"], font=font, fill=(255, 255, 255, 255), stroke_width=stroke, stroke_fill=(8, 8, 12, 255))
+        parts = p["text"].split(" ")
+        for k, word in enumerate(parts):
+            entry = words[wi]
+            wi += 1
+            appeared = float(entry.get("start", chunk.start))
+            if t is None or t < appeared:
+                continue
+            prefix = " ".join(parts[:k]) + (" " if k else "")
+            x = p["x"] + draw.textlength(prefix, font=font)
+            word_end = float(entry.get("end", appeared + 0.2))
+            current = appeared <= t < max(word_end, appeared + 0.01)
+            elapsed = t - appeared
+            scale = _pop_scale(elapsed, pop_seconds, start_scale) if elapsed < pop_seconds else 1.0
+            fill = (hi[0], hi[1], hi[2], 255) if current else (255, 255, 255, 255)
+            _draw_word(draw, word, x, float(p["y"]), font, font_size, scale, fill, stroke, shadow, s, cfg)
     return [round(float(v), 2) for v in ink_box]
 
 
@@ -211,7 +300,7 @@ def compose_frame(
     draw_overlay(draw, beat, cam, local_t, scene_dur, width, height)
     draw_scene_label(draw, beat.label, cfg, width, height)
     active = next((c for c in captions if c.start <= t < c.end), None)
-    box = draw_caption(draw, active, cfg, width, height) if active else None
+    box = draw_caption(draw, active, cfg, width, height, t) if active else None
     return frame, box
 
 

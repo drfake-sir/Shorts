@@ -125,6 +125,12 @@ captions:
   whisper_cache: ".cache/whisper"
   max_words: 4
   min_words: 2
+  # Word-by-word pop: each word appears as it is spoken, with a short spring zoom,
+  # and the current word is highlighted. Set word_by_word: false to show whole chunks.
+  word_by_word: true
+  pop_scale: 0.72
+  pop_seconds: 0.22
+  highlight_color: [236, 190, 92]
   font: "assets/fonts/Anton-Regular.ttf"
   font_size: 112
   line_spacing: 6

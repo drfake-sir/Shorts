@@ -475,7 +475,7 @@ For local hosting, `GH_TOKEN` needs contents write on this repository.
 | `src/shorts/backgrounds.py` | Painted scenes, palettes and FLUX call with neuron guard |
 | `src/shorts/art.py` | Original stickman characters, costumes, faces, poses, camera moves |
 | `src/shorts/voice.py` | Edge/Piper voice providers and audio assembly |
-| `src/shorts/captions.py` | 2-4 word chunking and script-word caption timing |
+| `src/shorts/captions.py` | 2-4 word chunking, script-word caption timing and per-word timing for the word-by-word pop animation |
 | `src/shorts/render.py` | Pillow frames and FFmpeg encode |
 | `src/shorts/quality.py` | Automatic MP4, audio, freeze, black-frame and caption checks |
 | `src/shorts/youtube.py` | OAuth helper, upload, privacy verification, public-upload test |

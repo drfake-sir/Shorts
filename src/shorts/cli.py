@@ -97,11 +97,17 @@ def cmd_render(cfg: Settings, state: StateStore, args: argparse.Namespace, log=p
     if errors and not args.force:
         log("Script does not pass checks:\n- " + "\n- ".join(errors))
         return 1
+    # CLI --aligner is a mode name; build_captions expects a callable or None.
+    aligner = None
+    if args.aligner:
+        cfg.data["captions"]["aligner"] = args.aligner
+        if args.aligner == "proportional":
+            aligner = lambda *_args: None  # noqa: E731 - forces the estimated timings
     out, report, manifest = render_video(
         script, cfg,
         out_path=args.out, work_dir=args.work_dir,
         use_ai_backgrounds=bool(args.ai_backgrounds),
-        state=state, aligner=args.aligner, log=log,
+        state=state, aligner=aligner, log=log,
     )
     log(f"Finished: {out} ({manifest.get('target_duration')}s). Quality checks passed: {report.ok}. Nothing was uploaded.")
     return 0
