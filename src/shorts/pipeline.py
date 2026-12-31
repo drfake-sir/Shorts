@@ -412,6 +412,7 @@ class Pipeline:
                 "opening_palette": script.beats[0].palette if script.beats else "",
                 "opening_camera": script.beats[0].camera if script.beats else "",
                 "camera_style": script.camera_style,
+                "narrator": str((manifest.get("audio") or {}).get("voice") or ""),
             },
             "script": _script_for_state(script),
             "payload": payload,

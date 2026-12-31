@@ -444,8 +444,13 @@ For local hosting, `GH_TOKEN` needs contents write on this repository.
 
 ### Voice options and licence caveat
 
-- `VOICE_PROVIDER=auto` (default): tries Edge TTS (`en-US-GuyNeural`, slightly faster),
-  then falls back to offline Piper (`en_US-ljspeech-high`).
+- `VOICE_PROVIDER=auto` (default): tries Edge TTS, then falls back to offline Piper
+  (`en_US-ljspeech-high`).
+- **Voice variety:** `voice.edge_voices` in `config.yaml` lists free Edge TTS narrators
+  (`en-US-GuyNeural`, `en-US-AriaNeural`, `en-US-ChristopherNeural`, `en-US-JennyNeural`,
+  `en-GB-RyanNeural`, `en-GB-SoniaNeural`, `en-AU-NatashaNeural`). Each video gets the
+  next voice in the list and never repeats a voice from the last 5 videos. Edit the list
+  to add or remove voices from MoneyPrinterTurbo's voice list.
 - **Edge TTS terms:** `edge-tts` uses Microsoft's online Read Aloud endpoint through an
   unofficial library. Its commercial-use terms are **not confirmed**. For a clear
   commercial path, set `VOICE_PROVIDER=piper` (fully offline, Piper is MIT licensed and

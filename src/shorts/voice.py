@@ -145,24 +145,57 @@ def ffprobe_duration(path: Path) -> float:
     return float(result.stdout.decode().strip())
 
 
-def make_provider(name: str, cfg: Settings) -> VoiceProvider:
+def edge_voice_pool(cfg: Settings) -> list[str]:
+    """Free Edge TTS voices to rotate between videos (no duplicates, no blanks)."""
+    v = cfg.data.get("voice", {})
+    raw = v.get("edge_voices")
+    names = [str(x).strip() for x in raw] if isinstance(raw, list) else []
+    names = [n for n in names if n]
+    if not names:
+        fallback = str(v.get("edge_voice") or "").strip()
+        names = [fallback] if fallback else []
+    out: list[str] = []
+    for name in names:
+        if name not in out:
+            out.append(name)
+    return out
+
+
+def choose_edge_voice(cfg: Settings, recent_voices: list[str] | None = None) -> str:
+    """Pick the next narrator. Avoids every voice used in the recent videos first."""
+    pool = edge_voice_pool(cfg)
+    if not pool:
+        return "en-US-GuyNeural"
+    if len(pool) == 1:
+        return pool[0]
+    recent = [str(x).strip() for x in (recent_voices or []) if str(x).strip()]
+    last = recent[0] if recent else ""
+    start = pool.index(last) if last in pool else -1
+    for step in range(1, len(pool) + 1):
+        name = pool[(start + step) % len(pool)]
+        if name not in recent:
+            return name
+    return pool[0]
+
+
+def make_provider(name: str, cfg: Settings, *, voice: str | None = None) -> VoiceProvider:
     v = cfg.data["voice"]
     name = name.lower()
     if name == "edge":
-        return EdgeTTSProvider(v["edge_voice"], v["edge_rate"], v["edge_pitch"])
+        return EdgeTTSProvider(voice or v["edge_voice"], v["edge_rate"], v["edge_pitch"])
     if name == "piper":
         return PiperTTSProvider(v["piper_voice"], v["piper_voice_url_base"], cfg.path("voice.piper_model_dir"))
     raise VoiceError(f"Unknown voice provider: {name}")
 
 
-def resolve_provider(cfg: Settings) -> tuple[VoiceProvider, list[str]]:
+def resolve_provider(cfg: Settings, *, voice: str | None = None) -> tuple[VoiceProvider, list[str]]:
     """Return the primary provider and an ordered fallback list."""
     preferred = str(cfg.get("voice.provider", "auto")).lower()
     if preferred == "edge":
-        return make_provider("edge", cfg), ["piper"]
+        return make_provider("edge", cfg, voice=voice), ["piper"]
     if preferred == "piper":
         return make_provider("piper", cfg), []
-    return make_provider("edge", cfg), ["piper"]
+    return make_provider("edge", cfg, voice=voice), ["piper"]
 
 
 def _convert_beat(raw_path: Path, wav_path: Path, gap_seconds: float, tail_seconds: float, is_last: bool) -> tuple[float, float]:
@@ -187,18 +220,28 @@ def _convert_beat(raw_path: Path, wav_path: Path, gap_seconds: float, tail_secon
     return duration, pad
 
 
-def synthesize_narration(script_data: dict[str, Any], cfg: Settings, out_dir: Path, *, log=None) -> dict[str, Any]:
+def synthesize_narration(
+    script_data: dict[str, Any],
+    cfg: Settings,
+    out_dir: Path,
+    *,
+    log=None,
+    recent_voices: list[str] | None = None,
+) -> dict[str, Any]:
     """Generate one audio clip per beat, then join them with short gaps.
 
     Updates each beat with start/end/duration timing. Returns a manifest with paths,
-    provider and timing. Falls back to Piper when Edge fails in auto mode.
+    provider and timing. Falls back to Piper when Edge fails in auto mode. When Edge
+    is used, the narrator rotates through voice.edge_voices and avoids recent voices.
     """
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     beats = script_data["beats"]
     gap = float(cfg.get("voice.gap_seconds", 0.18))
     tail = float(cfg.get("voice.tail_seconds", 0.55))
-    provider, fallbacks = resolve_provider(cfg)
+    preferred = str(cfg.get("voice.provider", "auto")).lower()
+    chosen_voice = choose_edge_voice(cfg, recent_voices) if preferred in {"auto", "edge"} else None
+    provider, fallbacks = resolve_provider(cfg, voice=chosen_voice)
     providers: list[VoiceProvider] = [provider] + [make_provider(f, cfg) for f in fallbacks]
     log = log or (lambda msg: print(msg, flush=True))
 

@@ -268,7 +268,17 @@ def render_video(
     log("Voice: generating narration...")
     audio_dir = work / "audio"
     script_data = script.to_dict()
-    audio_manifest = synthesize_narration(script_data, cfg, audio_dir, log=log)
+    recent_voices: list[str] = []
+    state_data = getattr(state, "data", None)
+    if isinstance(state_data, dict):
+        for rec in reversed(state_data.get("videos") or []):
+            feats = rec.get("features") if isinstance(rec, dict) else None
+            narrator = str((feats or {}).get("narrator") or "").strip() if isinstance(feats, dict) else ""
+            if narrator:
+                recent_voices.append(narrator)
+                if len(recent_voices) >= 5:
+                    break
+    audio_manifest = synthesize_narration(script_data, cfg, audio_dir, log=log, recent_voices=recent_voices)
     script = Script.from_dict(script_data)
     script.audio_provider = audio_manifest["provider"]
     atomic_write_json(work / "audio_manifest.json", audio_manifest)

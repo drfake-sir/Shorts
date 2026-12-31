@@ -97,6 +97,17 @@ voice:
   # Edge TTS is an unofficial endpoint and has no confirmed commercial licence.
   # Set VOICE_PROVIDER=piper for a fully offline, commercially safe voice.
   provider: "auto"
+  # Free Edge TTS narrators (from MoneyPrinterTurbo's voice list). The pipeline picks one
+  # per video and avoids the voices used in the last 5 videos. edge_voice is the fallback
+  # when edge_voices is empty.
+  edge_voices:
+    - "en-US-GuyNeural"
+    - "en-US-AriaNeural"
+    - "en-US-ChristopherNeural"
+    - "en-US-JennyNeural"
+    - "en-GB-RyanNeural"
+    - "en-GB-SoniaNeural"
+    - "en-AU-NatashaNeural"
   edge_voice: "en-US-GuyNeural"
   edge_rate: "+8%"
   edge_pitch: "+0Hz"
