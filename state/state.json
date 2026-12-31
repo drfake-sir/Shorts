@@ -10,6 +10,11 @@
       "title": "The Dancing Plague of 1518",
       "slug": "dancing-plague-of-1518",
       "date": "2026-12-30T09:08:35Z"
+    },
+    "the great st louis tornado of 1896": {
+      "title": "The Great St. Louis Tornado of 1896",
+      "slug": "1896-st-louis-tornado-mystery",
+      "date": "2026-12-31T10:08:07Z"
     }
   },
   "rejected_topics": {
@@ -197,6 +202,26 @@
       "title": "The Disappearance of the Flannan Isles Lighthouse Keepers",
       "reason": "Script check failed: Script has 114 words; need 78-112. | Estimated duration 47.98s is outside 30-40s.",
       "date": "2026-12-30T09:08:17Z"
+    },
+    "the disappearance of glenn miller": {
+      "title": "The Disappearance of Glenn Miller",
+      "reason": "Script check failed: Beat 1 has 5 words; keep beats to 6-26 words.",
+      "date": "2026-12-31T10:06:56Z"
+    },
+    "the mystery of the rms titanic s wireless operators": {
+      "title": "The Mystery of the RMS Titanic's Wireless Operators",
+      "reason": "Fact-check rejected: Hook score 0 is below 7. | Clarity score 0 is below 7. | Originality score 0 is below 7. | Factual score 0 is below 9. | Fact-checker did not approve the script. | Theories are not clearly worded as theories.",
+      "date": "2026-12-31T10:07:05Z"
+    },
+    "the mystery of the kensington runestone": {
+      "title": "The Mystery of the Kensington Runestone",
+      "reason": "Source collection failed: No accessible independent second source found for: Kensington Runestone",
+      "date": "2026-12-31T10:07:15Z"
+    },
+    "the disappearance of dorothy arnold": {
+      "title": "The Disappearance of Dorothy Arnold",
+      "reason": "Source collection failed: No accessible independent second source found for: Disappearance of Dorothy Arnold",
+      "date": "2026-12-31T10:07:18Z"
     }
   },
   "videos": [
@@ -553,16 +578,372 @@
       },
       "metrics": {},
       "errors": []
+    },
+    {
+      "slug": "1896-st-louis-tornado-mystery",
+      "title": "The Historic 1896 St. Louis Tornado Disaster",
+      "topic": "1896 St. Louis–East St. Louis tornado",
+      "topic_key": "1896 st. louis–east st. louis tornado",
+      "created_at": "2026-12-31T10:09:42Z",
+      "publish": true,
+      "status": "pending",
+      "local_path": "outputs/1896-st-louis-tornado-mystery.mp4",
+      "features": {
+        "topic_category": "natural_mystery",
+        "narrative_structure": "scene_then_theory",
+        "hook_style": "contradiction",
+        "opening_scene": "rail",
+        "opening_palette": "storm_grey",
+        "opening_camera": "crash_zoom",
+        "camera_style": "sweeping_pans"
+      },
+      "script": {
+        "slug": "1896-st-louis-tornado-mystery",
+        "title": "The Historic 1896 St. Louis Tornado Disaster",
+        "topic": "1896 St. Louis–East St. Louis tornado",
+        "topic_key": "1896 st. louis–east st. louis tornado",
+        "topic_category": "natural_mystery",
+        "hook_style": "contradiction",
+        "narrative_structure": "scene_then_theory",
+        "opening_scene": "rail",
+        "camera_style": "sweeping_pans",
+        "language": "en",
+        "made_for_kids": false,
+        "age_range": "13+",
+        "estimated_seconds": 34.74,
+        "beats": [
+          {
+            "index": 0,
+            "narration": "A tiny wooden plank pierced iron.",
+            "label": "THE Eads BRIDGE",
+            "scene_type": "rail",
+            "camera": "crash_zoom",
+            "palette": "storm_grey",
+            "characters": [
+              {
+                "costume": "worker",
+                "x": 0.5,
+                "feet_y": 0.64,
+                "height": 0.26,
+                "expression": "surprised",
+                "pose": "point",
+                "facing": 1,
+                "role": "observer"
+              }
+            ],
+            "prompt": "rich painted cinematic illustration of historic 19th century iron bridge rails, vertical, era-accurate, no people, no text, lower third calm and dark for captions",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 1,
+            "narration": "On May twenty seventh eighteen ninety six, a devastating cyclone struck the downtown core in just twenty minutes of terror.",
+            "label": "ST. LOUIS CORE",
+            "scene_type": "street",
+            "camera": "push_in",
+            "palette": "fog_grey",
+            "characters": [
+              {
+                "costume": "street_coat",
+                "x": 0.4,
+                "feet_y": 0.62,
+                "height": 0.24,
+                "expression": "worried",
+                "pose": "walk",
+                "facing": 1,
+                "role": "resident"
+              }
+            ],
+            "prompt": "rich painted cinematic illustration of an empty 19th century city street with brick buildings, vertical, era-accurate, no people, no text, lower third calm and dark for captions",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 2,
+            "narration": "Weather forecasters at the time lacked sufficient modern technology to predict storms of such magnitude before the ominous skies darkened.",
+            "label": "WEATHER BUREAU",
+            "scene_type": "study",
+            "camera": "pan_left",
+            "palette": "cold_blue",
+            "characters": [
+              {
+                "costume": "scholar",
+                "x": 0.6,
+                "feet_y": 0.63,
+                "height": 0.25,
+                "expression": "thinking",
+                "pose": "think",
+                "facing": -1,
+                "role": "meteorologist"
+              }
+            ],
+            "prompt": "rich painted cinematic illustration of a Victorian study with weather instruments and desks, vertical, era-accurate, no people, no text, lower third calm and dark for captions",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 3,
+            "narration": "Some historians suggest that barometric pressure drops recorded at Lafayette Park indicated unusual supercell intensity across the entire region.",
+            "label": "LAFAYETTE PARK",
+            "scene_type": "forest",
+            "camera": "tilt_up",
+            "palette": "jungle_green",
+            "characters": [
+              {
+                "costume": "everyday",
+                "x": 0.35,
+                "feet_y": 0.65,
+                "height": 0.24,
+                "expression": "neutral",
+                "pose": "hold_lantern",
+                "facing": 1,
+                "role": "bystander"
+              }
+            ],
+            "prompt": "rich painted cinematic illustration of a historic city park with tall trees and walking paths, vertical, era-accurate, no people, no text, lower third calm and dark for captions",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 4,
+            "narration": "Over twelve thousand buildings suffered severe damage across two states, leaving researchers questioning the storm dynamics until...",
+            "label": "EAST ST. LOUIS",
+            "scene_type": "observatory",
+            "camera": "pull_out",
+            "palette": "dusk_violet",
+            "characters": [
+              {
+                "costume": "scholar",
+                "x": 0.55,
+                "feet_y": 0.62,
+                "height": 0.25,
+                "expression": "scared",
+                "pose": "fear",
+                "facing": -1,
+                "role": "researcher"
+              }
+            ],
+            "prompt": "rich painted cinematic illustration of an empty 19th century weather observatory with barometers and maps, vertical, era-accurate, no people, no text, lower third calm and dark for captions",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "1896 St. Louis–East St. Louis tornado",
+            "url": "https://en.wikipedia.org/wiki/1896_St._Louis–East_St._Louis_tornado",
+            "publisher": "Wikipedia",
+            "accessed": "2026-12-31"
+          },
+          {
+            "id": "S2",
+            "title": "Downtown Tornadoes",
+            "url": "https://www.spc.noaa.gov/faq/tornado/downtown.html",
+            "publisher": "NOAA",
+            "accessed": "2026-12-31"
+          },
+          {
+            "id": "S3",
+            "title": "10 Costliest U.S. Tornadoes",
+            "url": "https://www.spc.noaa.gov/faq/tornado/damage$.htm",
+            "publisher": "NOAA",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#Tornado",
+          "#Weather"
+        ],
+        "description": "Explore how an intense 1896 tornado struck downtown St. Louis and East St. Louis, leaving meteorologists questioning the limits of storm violence.",
+        "realistic_scenes": false,
+        "disclosure_note": "",
+        "loop_back": true,
+        "created_at": "2026-12-31T10:08:03Z",
+        "approved": true,
+        "check": {
+          "approved": true,
+          "scores": {
+            "hook": 10,
+            "clarity": 10,
+            "safety": 10,
+            "originality": 9,
+            "factual": 10
+          },
+          "claims_count": 4,
+          "claims_supported": 4,
+          "notes": "All factual claims in the script are strictly supported by the provided source text. Theories are appropriately phrased as possibilities, and the text is not aimed at children.",
+          "checked_at": "2026-12-31T10:08:07Z"
+        },
+        "generator": "automatic",
+        "model": "gemini-3.5-flash-lite",
+        "audio_provider": ""
+      },
+      "payload": {
+        "title": "The Historic 1896 St. Louis Tornado Disaster",
+        "youtube_description": "Explore how an intense 1896 tornado struck downtown St. Louis and East St. Louis, leaving meteorologists questioning the limits of storm violence.\n\nSources:\n- Wikipedia: 1896 St. Louis–East St. Louis tornado — https://en.wikipedia.org/wiki/1896_St._Louis–East_St._Louis_tornado\n- NOAA: Downtown Tornadoes — https://www.spc.noaa.gov/faq/tornado/downtown.html\n- NOAA: 10 Costliest U.S. Tornadoes — https://www.spc.noaa.gov/faq/tornado/damage$.htm\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #Tornado #Weather",
+        "instagram_caption": "Explore how an intense 1896 tornado struck downtown St. Louis and East St. Louis, leaving meteorologists questioning the limits of storm violence.\n\nSources:\n- Wikipedia: 1896 St. Louis–East St. Louis tornado — https://en.wikipedia.org/wiki/1896_St._Louis–East_St._Louis_tornado\n- NOAA: Downtown Tornadoes — https://www.spc.noaa.gov/faq/tornado/downtown.html\n- NOAA: 10 Costliest U.S. Tornadoes — https://www.spc.noaa.gov/faq/tornado/damage$.htm\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #Tornado #Weather",
+        "tags": [
+          "Shorts",
+          "History",
+          "Mystery",
+          "Tornado",
+          "Weather"
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#Tornado",
+          "#Weather"
+        ],
+        "made_for_kids": false,
+        "disclosure": false
+      },
+      "disclosure": {
+        "youtube": false,
+        "instagram": true
+      },
+      "backgrounds_used_flux": false,
+      "quality": {
+        "ok": true,
+        "checks": {
+          "file": {
+            "ok": true,
+            "detail": {
+              "bytes": 16481250
+            }
+          },
+          "video_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "h264"
+            }
+          },
+          "resolution": {
+            "ok": true,
+            "detail": "1080x1920 (need 1080x1920)"
+          },
+          "fps": {
+            "ok": true,
+            "detail": 30.0
+          },
+          "pixel_format": {
+            "ok": true,
+            "detail": "yuv420p"
+          },
+          "duration": {
+            "ok": true,
+            "detail": {
+              "seconds": 33.022,
+              "min": 30.0,
+              "max": 40.0
+            }
+          },
+          "audio_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "aac",
+              "channels": 2,
+              "sample_rate": "48000"
+            }
+          },
+          "audio_length": {
+            "ok": true,
+            "detail": {
+              "audio_seconds": 33.022,
+              "video_seconds": 33.022
+            }
+          },
+          "audio_levels": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.9,
+              "mean_db": -19.5
+            }
+          },
+          "no_clipping": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.9
+            }
+          },
+          "no_black_frames": {
+            "ok": true,
+            "detail": {
+              "black_segments": []
+            }
+          },
+          "no_frozen_frames": {
+            "ok": true,
+            "detail": {
+              "freeze_segments": []
+            }
+          },
+          "captions_safe_area": {
+            "ok": true,
+            "detail": {
+              "bad_boxes": [],
+              "safe_area": [
+                56.0,
+                1300.0,
+                920.0,
+                1620.0
+              ]
+            }
+          },
+          "caption_count": {
+            "ok": true,
+            "detail": 22
+          }
+        },
+        "failures": []
+      },
+      "caption_count": 22,
+      "duration": 33.022,
+      "audio_provider": "edge-tts",
+      "hosting": {
+        "status": "not_needed"
+      },
+      "media_url": null,
+      "youtube": {
+        "status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null
+      },
+      "instagram": {
+        "status": "not_configured",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null,
+        "note": "Instagram credentials not set; skipped."
+      },
+      "metrics": {},
+      "errors": []
     }
   ],
   "usage": {
     "gemini": {
-      "2026-12-30": 48
+      "2026-12-30": 48,
+      "2026-12-31": 15
     },
     "cloudflare": {}
   },
   "slots_claimed": {},
-  "gemini_last_call_epoch": 1798621713.8297448,
+  "gemini_last_call_epoch": 1798711685.804848,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
