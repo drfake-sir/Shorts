@@ -959,7 +959,7 @@
       "topic_key": "resolute desk",
       "created_at": "2027-01-01T11:35:41Z",
       "publish": true,
-      "status": "pending",
+      "status": "published",
       "local_path": "outputs/resolute-desk-maritime-mystery.mp4",
       "features": {
         "topic_category": "maritime_mystery",
@@ -1289,12 +1289,15 @@
       },
       "media_url": null,
       "youtube": {
-        "status": "pending",
-        "attempts": 0,
+        "status": "uploaded",
+        "attempts": 1,
         "last_error": null,
         "last_error_code": null,
-        "last_attempt_at": null,
-        "uploaded_at": null
+        "last_attempt_at": "2027-01-01T11:35:42Z",
+        "uploaded_at": "2027-01-01T11:35:44Z",
+        "video_id": "70wbSY27Q0E",
+        "url": "https://www.youtube.com/shorts/70wbSY27Q0E",
+        "privacy_status": "public"
       },
       "instagram": {
         "status": "not_configured",
