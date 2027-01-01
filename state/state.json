@@ -15,6 +15,11 @@
       "title": "The Great St. Louis Tornado of 1896",
       "slug": "1896-st-louis-tornado-mystery",
       "date": "2026-12-31T10:08:07Z"
+    },
+    "the phantom ship of the arctic hms resolute": {
+      "title": "The Phantom Ship of the Arctic: HMS Resolute",
+      "slug": "resolute-desk-maritime-mystery",
+      "date": "2027-01-01T11:34:30Z"
     }
   },
   "rejected_topics": {
@@ -222,6 +227,16 @@
       "title": "The Disappearance of Dorothy Arnold",
       "reason": "Source collection failed: No accessible independent second source found for: Disappearance of Dorothy Arnold",
       "date": "2026-12-31T10:07:18Z"
+    },
+    "the disappearance of the colossus of rhodes": {
+      "title": "The Disappearance of the Colossus of Rhodes",
+      "reason": "Source collection failed: No accessible independent second source found for: Abu al-A'war",
+      "date": "2027-01-01T11:33:45Z"
+    },
+    "the great moon hoax of 1835": {
+      "title": "The Great Moon Hoax of 1835",
+      "reason": "Script check failed: Hook has 9 words; maximum is 8.",
+      "date": "2027-01-01T11:34:11Z"
     }
   },
   "videos": [
@@ -936,17 +951,378 @@
       },
       "metrics": {},
       "errors": []
+    },
+    {
+      "slug": "resolute-desk-maritime-mystery",
+      "title": "The Abandoned Arctic Ship Inside the White House Desk",
+      "topic": "Resolute desk",
+      "topic_key": "resolute desk",
+      "created_at": "2027-01-01T11:35:41Z",
+      "publish": true,
+      "status": "pending",
+      "local_path": "outputs/resolute-desk-maritime-mystery.mp4",
+      "features": {
+        "topic_category": "maritime_mystery",
+        "narrative_structure": "object_focus",
+        "hook_style": "unexpected_number",
+        "opening_scene": "ice",
+        "opening_palette": "cold_blue",
+        "opening_camera": "zoom_in",
+        "camera_style": "mixed_zoom_pan",
+        "narrator": "en-US-GuyNeural"
+      },
+      "script": {
+        "slug": "resolute-desk-maritime-mystery",
+        "title": "The Abandoned Arctic Ship Inside the White House Desk",
+        "topic": "Resolute desk",
+        "topic_key": "resolute desk",
+        "topic_category": "maritime_mystery",
+        "hook_style": "unexpected_number",
+        "narrative_structure": "object_focus",
+        "opening_scene": "ice",
+        "camera_style": "mixed_zoom_pan",
+        "language": "en",
+        "made_for_kids": false,
+        "age_range": "13+",
+        "estimated_seconds": 38.41,
+        "beats": [
+          {
+            "index": 0,
+            "narration": "One hundred twenty nine explorers vanished into ice.",
+            "label": "LOST EXPEDITION",
+            "scene_type": "ice",
+            "camera": "zoom_in",
+            "palette": "cold_blue",
+            "characters": [
+              {
+                "costume": "explorer",
+                "x": 0.45,
+                "feet_y": 0.63,
+                "height": 0.22,
+                "expression": "worried",
+                "pose": "hold_lantern",
+                "facing": 1,
+                "role": "sailor"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty arctic ice landscape, vertical, era-accurate, no people, no text, no logos, no watermark, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 1,
+            "narration": "British explorers left HMS Resolute stuck in the frozen pack ice during a search expedition for missing sailors in eighteen fifty four.",
+            "label": "FROZEN SHIP",
+            "scene_type": "ship_found",
+            "camera": "pan_left",
+            "palette": "storm_grey",
+            "characters": [
+              {
+                "costume": "captain",
+                "x": 0.35,
+                "feet_y": 0.62,
+                "height": 0.24,
+                "expression": "thinking",
+                "pose": "cross",
+                "facing": 1,
+                "role": "captain"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty wooden naval ship trapped in sea ice, vertical, era-accurate, no people, no text, no logos, no watermark, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 2,
+            "narration": "An American whaling ship later spotted the drifting vessel far away and sailed the remarkable survivor back to port as salvage.",
+            "label": "WHALER DISCOVERY",
+            "scene_type": "rowboat_fog",
+            "camera": "tilt_up",
+            "palette": "fog_grey",
+            "characters": [
+              {
+                "costume": "sailor",
+                "x": 0.55,
+                "feet_y": 0.65,
+                "height": 0.2,
+                "expression": "surprised",
+                "pose": "row",
+                "facing": -1,
+                "role": "whaler"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of a foggy ocean scene with distant ship silhouettes, vertical, era-accurate, no people, no text, no logos, no watermark, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 3,
+            "narration": "One theory suggests the United States government bought the repaired ship to return it as a friendly diplomatic gesture to Queen Victoria.",
+            "label": "DIPLOMATIC GIFT",
+            "scene_type": "palace",
+            "camera": "sweep_right",
+            "palette": "dusk_violet",
+            "characters": [
+              {
+                "costume": "royal",
+                "x": 0.4,
+                "feet_y": 0.61,
+                "height": 0.25,
+                "expression": "neutral",
+                "pose": "walk",
+                "facing": 1,
+                "role": "monarch"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty royal Victorian palace room, vertical, era-accurate, no people, no text, no logos, no watermark, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          },
+          {
+            "index": 4,
+            "narration": "Workers later broke up the timber to build a famous desk that presidents would use for generations until...",
+            "label": "THE OVAL DESK",
+            "scene_type": "study",
+            "camera": "pull_out",
+            "palette": "amber_hold",
+            "characters": [
+              {
+                "costume": "scholar",
+                "x": 0.5,
+                "feet_y": 0.64,
+                "height": 0.23,
+                "expression": "thinking",
+                "pose": "scratch_head",
+                "facing": 1,
+                "role": "joiner"
+              }
+            ],
+            "prompt": "Rich painted cinematic illustration of an empty historic presidential study with a large wooden partners desk, vertical, era-accurate, no people, no text, no logos, no watermark, lower third calm and dark for captions.",
+            "start": 0.0,
+            "end": 0.0,
+            "duration": 0.0
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "Resolute desk",
+            "url": "https://en.wikipedia.org/wiki/Resolute_desk",
+            "publisher": "Wikipedia",
+            "accessed": "2027-01-01"
+          },
+          {
+            "id": "S2",
+            "title": "Design proposal for a secretaire from the timbers of Resolute (1850) | Royal Museums Greenwich",
+            "url": "https://collections.rmg.co.uk/collections/objects/386371.html",
+            "publisher": "Royal Museums Greenwich",
+            "accessed": "2027-01-01"
+          },
+          {
+            "id": "S3",
+            "title": "President's Desk | Royal Museums Greenwich",
+            "url": "https://collections.rmg.co.uk/collections/objects/386373.html",
+            "publisher": "Royal Museums Greenwich",
+            "accessed": "2027-01-01"
+          }
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#Maritime",
+          "#WhiteHouse"
+        ],
+        "description": "Discover how an abandoned British naval ship trapped in Arctic pack ice eventually became a famous presidential desk inside the White House.",
+        "realistic_scenes": false,
+        "disclosure_note": "",
+        "loop_back": true,
+        "created_at": "2027-01-01T11:34:26Z",
+        "approved": true,
+        "check": {
+          "approved": true,
+          "scores": {
+            "hook": 10,
+            "clarity": 10,
+            "safety": 10,
+            "originality": 10,
+            "factual": 10
+          },
+          "claims_count": 5,
+          "claims_supported": 5,
+          "notes": "All factual claims in the script are strictly supported by the provided sources, the theory is correctly worded as a theory, and the script meets all safety and formatting criteria.",
+          "checked_at": "2027-01-01T11:34:30Z"
+        },
+        "generator": "automatic",
+        "model": "gemini-3.5-flash-lite",
+        "audio_provider": ""
+      },
+      "payload": {
+        "title": "The Abandoned Arctic Ship Inside the White House Desk",
+        "youtube_description": "Discover how an abandoned British naval ship trapped in Arctic pack ice eventually became a famous presidential desk inside the White House.\n\nSources:\n- Wikipedia: Resolute desk — https://en.wikipedia.org/wiki/Resolute_desk\n- Royal Museums Greenwich: Design proposal for a secretaire from the timbers of Resolute (1850) | Royal Museums Greenwich — https://collections.rmg.co.uk/collections/objects/386371.html\n- Royal Museums Greenwich: President's Desk | Royal Museums Greenwich — https://collections.rmg.co.uk/collections/objects/386373.html\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #Maritime #WhiteHouse",
+        "instagram_caption": "Discover how an abandoned British naval ship trapped in Arctic pack ice eventually became a famous presidential desk inside the White House.\n\nSources:\n- Wikipedia: Resolute desk — https://en.wikipedia.org/wiki/Resolute_desk\n- Royal Museums Greenwich: Design proposal for a secretaire from the timbers of Resolute (1850) | Royal Museums Greenwich — https://collections.rmg.co.uk/collections/objects/386371.html\n- Royal Museums Greenwich: President's Desk | Royal Museums Greenwich — https://collections.rmg.co.uk/collections/objects/386373.html\n\nAnimated with original code-drawn stickman characters, painted backgrounds and a synthetic voice.\n \n#Shorts #History #Mystery #Maritime #WhiteHouse",
+        "tags": [
+          "Shorts",
+          "History",
+          "Mystery",
+          "Maritime",
+          "WhiteHouse"
+        ],
+        "hashtags": [
+          "#Shorts",
+          "#History",
+          "#Mystery",
+          "#Maritime",
+          "#WhiteHouse"
+        ],
+        "made_for_kids": false,
+        "disclosure": false
+      },
+      "disclosure": {
+        "youtube": false,
+        "instagram": true
+      },
+      "backgrounds_used_flux": false,
+      "quality": {
+        "ok": true,
+        "checks": {
+          "file": {
+            "ok": true,
+            "detail": {
+              "bytes": 16305145
+            }
+          },
+          "video_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "h264"
+            }
+          },
+          "resolution": {
+            "ok": true,
+            "detail": "1080x1920 (need 1080x1920)"
+          },
+          "fps": {
+            "ok": true,
+            "detail": 30.0
+          },
+          "pixel_format": {
+            "ok": true,
+            "detail": "yuv420p"
+          },
+          "duration": {
+            "ok": true,
+            "detail": {
+              "seconds": 32.398,
+              "min": 30.0,
+              "max": 40.0
+            }
+          },
+          "audio_stream": {
+            "ok": true,
+            "detail": {
+              "codec": "aac",
+              "channels": 2,
+              "sample_rate": "48000"
+            }
+          },
+          "audio_length": {
+            "ok": true,
+            "detail": {
+              "audio_seconds": 32.398,
+              "video_seconds": 32.398
+            }
+          },
+          "audio_levels": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.8,
+              "mean_db": -19.8
+            }
+          },
+          "no_clipping": {
+            "ok": true,
+            "detail": {
+              "max_db": -1.8
+            }
+          },
+          "no_black_frames": {
+            "ok": true,
+            "detail": {
+              "black_segments": []
+            }
+          },
+          "no_frozen_frames": {
+            "ok": true,
+            "detail": {
+              "freeze_segments": []
+            }
+          },
+          "captions_safe_area": {
+            "ok": true,
+            "detail": {
+              "bad_boxes": [],
+              "safe_area": [
+                56.0,
+                1300.0,
+                920.0,
+                1620.0
+              ]
+            }
+          },
+          "caption_count": {
+            "ok": true,
+            "detail": 25
+          }
+        },
+        "failures": []
+      },
+      "caption_count": 25,
+      "duration": 32.398,
+      "audio_provider": "edge-tts",
+      "hosting": {
+        "status": "not_needed"
+      },
+      "media_url": null,
+      "youtube": {
+        "status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null
+      },
+      "instagram": {
+        "status": "not_configured",
+        "attempts": 0,
+        "last_error": null,
+        "last_error_code": null,
+        "last_attempt_at": null,
+        "uploaded_at": null,
+        "note": "Instagram credentials not set; skipped."
+      },
+      "metrics": {},
+      "errors": []
     }
   ],
   "usage": {
     "gemini": {
       "2026-12-30": 48,
-      "2026-12-31": 15
+      "2026-12-31": 15,
+      "2027-01-01": 8
     },
     "cloudflare": {}
   },
-  "slots_claimed": {},
-  "gemini_last_call_epoch": 1798711685.804848,
+  "slots_claimed": {
+    "2027-01-01": [
+      "15:00"
+    ]
+  },
+  "gemini_last_call_epoch": 1798803266.407133,
   "paused_uploading": false,
   "pause_reason": null,
   "paused_at": null,
